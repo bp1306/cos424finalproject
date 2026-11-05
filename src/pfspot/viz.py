@@ -1,0 +1,305 @@
+"""Plotting helpers for the analysis notebook (matplotlib).
+
+Colour conventions (one system across every figure):
+* categorical identity -> fixed-order palette ``CATEGORICAL`` (never cycled)
+* magnitude            -> single-hue blue ramp ``SEQ_CMAP``
+* signed difference z  -> diverging blue <-> grey <-> red ``DIV_CMAP``
+  (blue = feature is LOWER when the word appears, red = HIGHER)
+"""
+
+from __future__ import annotations
+
+import re
+
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
+
+CATEGORICAL = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
+BLUE, ORANGE, RED = "#2a78d6", "#eb6834", "#e34948"
+INK, INK2, MUTED, GRID, AXIS, SURFACE = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7", "#fcfcfb"
+NEUTRAL = "#f0efec"
+
+SEQ_CMAP = LinearSegmentedColormap.from_list(
+    "seq_blue", ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"])
+DIV_CMAP = LinearSegmentedColormap.from_list(
+    "div_blue_red", ["#104281", "#2a78d6", "#9ec5f4", NEUTRAL, "#f2a3a2", RED, "#a51f1f"])
+
+# Offensive tokens that occur in quoted lyrics: kept in the analysis, masked on display.
+_CENSOR = {"nigga": "n***a", "niggas": "n***as", "nigger": "n****r", "niggaz": "n***az"}
+
+
+def censor(word: str) -> str:
+    return _CENSOR.get(word, word)
+
+
+def censor_index(df: pd.DataFrame | pd.Series):
+    return df.rename(index=censor)
+
+
+def set_style() -> None:
+    """Thin marks, recessive grid/axes, ink-coloured text."""
+    mpl.rcParams.update({
+        "figure.dpi": 110, "savefig.dpi": 150, "figure.facecolor": SURFACE, "axes.facecolor": SURFACE,
+        "savefig.facecolor": SURFACE, "font.size": 10, "axes.titlesize": 11, "axes.titleweight": "bold",
+        "axes.titlelocation": "left", "axes.labelcolor": INK2, "axes.edgecolor": AXIS, "axes.linewidth": 0.8,
+        "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID,
+        "grid.linewidth": 0.6, "axes.axisbelow": True, "xtick.color": MUTED, "ytick.color": MUTED,
+        "xtick.labelcolor": INK2, "ytick.labelcolor": INK2, "text.color": INK, "legend.frameon": False,
+        "axes.prop_cycle": mpl.cycler(color=CATEGORICAL), "lines.linewidth": 2,
+    })
+
+
+def _save(fig, path):
+    if path:
+        fig.savefig(path, bbox_inches="tight")
+
+
+# --------------------------------------------------------------------------- #
+# Descriptive / EDA
+# --------------------------------------------------------------------------- #
+def plot_score_distribution(scores: pd.Series, path=None):
+    fig, ax = plt.subplots(figsize=(7, 3.2))
+    bins = np.arange(-0.05, 10.15, 0.1)
+    ax.hist(scores, bins=bins, color=BLUE, edgecolor=SURFACE, linewidth=0.4)
+    ax.axvline(scores.mean(), color=INK2, lw=1, ls="--")
+    ax.annotate(f"mean {scores.mean():.2f}", (scores.mean(), ax.get_ylim()[1] * 0.92), xytext=(-6, 0),
+                textcoords="offset points", ha="right", color=INK2, fontsize=9)
+    ax.set(title="Pitchfork review scores", xlabel="score (0-10)", ylabel="reviews")
+    ax.grid(axis="x", visible=False)
+    _save(fig, path)
+    return fig
+
+
+def plot_reviews_per_year(df: pd.DataFrame, path=None):
+    fig, ax = plt.subplots(figsize=(7, 3))
+    counts = df.groupby(df["pub_date"].dt.year).size()
+    ax.bar(counts.index, counts.values, color=BLUE, width=0.8)
+    ax.set(title="Reviews per publication year (analysis sample)", xlabel="", ylabel="reviews")
+    ax.grid(axis="x", visible=False)
+    _save(fig, path)
+    return fig
+
+
+def plot_genre_counts(genres: pd.DataFrame, path=None):
+    """Horizontal bars of multi-hot genre counts (a review can have several genres)."""
+    c = genres.sum().sort_values()
+    fig, ax = plt.subplots(figsize=(6, 3.4))
+    ax.barh(c.index, c.values, color=BLUE, height=0.7)
+    for y, v in enumerate(c.values):
+        ax.text(v, y, f" {v:,}", va="center", fontsize=8, color=INK2)
+    ax.set(title="Genre tags (multi-label)", xlabel="reviews")
+    ax.grid(axis="y", visible=False)
+    _save(fig, path)
+    return fig
+
+
+def plot_feature_distributions(df: pd.DataFrame, features, path=None):
+    n = len(features)
+    ncol = 3
+    fig, axes = plt.subplots(int(np.ceil(n / ncol)), ncol, figsize=(10, 2.3 * np.ceil(n / ncol)))
+    for ax, f in zip(axes.ravel(), features):
+        ax.hist(df[f], bins=50, color=BLUE, edgecolor=SURFACE, linewidth=0.3)
+        ax.set_title(f, fontsize=10)
+        ax.grid(axis="x", visible=False)
+        ax.tick_params(labelsize=8)
+        skew = df[f].skew()
+        ax.text(0.98, 0.92, f"skew {skew:+.1f}", transform=ax.transAxes, ha="right", fontsize=8, color=INK2)
+    for ax in axes.ravel()[n:]:
+        ax.set_visible(False)
+    fig.suptitle("Album-averaged Spotify audio features (raw scale)", x=0.01, ha="left", fontweight="bold")
+    fig.tight_layout()
+    _save(fig, path)
+    return fig
+
+
+def plot_corr_heatmap(corr: pd.DataFrame, title: str, path=None, annot=True, figsize=(6.5, 5.5)):
+    fig, ax = plt.subplots(figsize=figsize)
+    im = ax.imshow(corr.values, cmap=DIV_CMAP, norm=TwoSlopeNorm(0, -1, 1))
+    ax.set_xticks(range(corr.shape[1]), corr.columns, rotation=45, ha="right")
+    ax.set_yticks(range(corr.shape[0]), corr.index)
+    ax.grid(False)
+    if annot:
+        for i in range(corr.shape[0]):
+            for j in range(corr.shape[1]):
+                v = corr.values[i, j]
+                ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=7.5,
+                        color="white" if abs(v) > 0.6 else INK)
+    fig.colorbar(im, ax=ax, shrink=0.75, label="Pearson r")
+    ax.set_title(title)
+    _save(fig, path)
+    return fig
+
+
+def plot_genre_feature_means(means: pd.DataFrame, path=None):
+    """Heatmap of standardised feature means by genre (rows) x feature (cols)."""
+    lim = np.nanmax(np.abs(means.values))
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    im = ax.imshow(means.values, cmap=DIV_CMAP, norm=TwoSlopeNorm(0, -lim, lim), aspect="auto")
+    ax.set_xticks(range(means.shape[1]), means.columns, rotation=40, ha="right")
+    ax.set_yticks(range(means.shape[0]), means.index)
+    ax.grid(False)
+    for i in range(means.shape[0]):
+        for j in range(means.shape[1]):
+            v = means.values[i, j]
+            ax.text(j, i, f"{v:+.1f}", ha="center", va="center", fontsize=7.5, color="white" if abs(v) > 0.7 * lim else INK)
+    fig.colorbar(im, ax=ax, shrink=0.8, label="mean z (SD units)")
+    ax.set_title("Genres differ sharply in their audio profile (standardised feature means)")
+    _save(fig, path)
+    return fig
+
+
+def plot_score_vs_features(corr: pd.Series, path=None):
+    c = corr.sort_values()
+    fig, ax = plt.subplots(figsize=(6, 3.2))
+    ax.barh(c.index, c.values, color=[RED if v > 0 else BLUE for v in c.values], height=0.65)
+    ax.axvline(0, color=AXIS, lw=0.8)
+    for y, v in enumerate(c.values):
+        ax.text(v, y, f" {v:+.3f} " if v >= 0 else f"{v:+.3f} ", va="center", ha="left" if v >= 0 else "right", fontsize=8, color=INK2)
+    lim = max(0.12, np.abs(c).max() * 1.4)
+    ax.set_xlim(-lim, lim)
+    ax.set(title="Correlation of review score with each audio feature", xlabel="Spearman ρ")
+    ax.grid(axis="y", visible=False)
+    _save(fig, path)
+    return fig
+
+
+# --------------------------------------------------------------------------- #
+# Embedding figures
+# --------------------------------------------------------------------------- #
+def plot_doc_freq(doc_freq: pd.Series, min_df: int, path=None):
+    fig, ax = plt.subplots(figsize=(7, 3))
+    ax.hist(np.log10(doc_freq), bins=60, color=BLUE, edgecolor=SURFACE, linewidth=0.3)
+    ax.axvline(np.log10(min_df), color=INK2, lw=1, ls="--")
+    ax.set(title="Vocabulary: number of reviews containing each word", xlabel="log10(document frequency)", ylabel="words")
+    ax.grid(axis="x", visible=False)
+    _save(fig, path)
+    return fig
+
+
+def plot_top_words(emb, features, k: int = 10, alpha: float = 0.05, path=None, title=None):
+    """Small multiples: for each feature, the k most positive (red) and k most negative (blue) words."""
+    ncol = 3
+    nrow = int(np.ceil(len(features) / ncol))
+    fig, axes = plt.subplots(nrow, ncol, figsize=(13, 4.6 * nrow))
+    for ax, f in zip(np.ravel(axes), features):
+        tw = emb.top_words(f, k=k, alpha=alpha)["z"].sort_values()
+        labels = [censor(w) for w in tw.index]
+        ax.barh(range(len(tw)), tw.values, color=[RED if v > 0 else BLUE for v in tw.values], height=0.72)
+        ax.set_yticks(range(len(tw)), labels, fontsize=8)
+        ax.axvline(0, color=AXIS, lw=0.8)
+        ax.set_title(f, fontsize=10)
+        ax.grid(axis="y", visible=False)
+        ax.tick_params(axis="x", labelsize=8)
+    for ax in np.ravel(axes)[len(features):]:
+        ax.set_visible(False)
+    fig.suptitle(title or "Most discriminating words per feature  (z = E[X|w] - E[X|¬w], SD units)",
+                 x=0.01, ha="left", fontweight="bold")
+    fig.tight_layout()
+    _save(fig, path)
+    return fig
+
+
+def plot_word_heatmap(z: pd.DataFrame, words, title: str, path=None, sig: pd.DataFrame | None = None):
+    sub = z.loc[[w for w in words if w in z.index]]
+    lim = np.abs(sub.values).max()
+    fig, ax = plt.subplots(figsize=(8, 0.33 * len(sub) + 1.4))
+    im = ax.imshow(sub.values, cmap=DIV_CMAP, norm=TwoSlopeNorm(0, -lim, lim), aspect="auto")
+    ax.set_xticks(range(sub.shape[1]), sub.columns, rotation=40, ha="right")
+    ax.set_yticks(range(sub.shape[0]), [censor(w) for w in sub.index])
+    ax.grid(False)
+    for i in range(sub.shape[0]):
+        for j in range(sub.shape[1]):
+            v = sub.values[i, j]
+            mark = "" if sig is None or sig.loc[sub.index[i], sub.columns[j]] else "·"
+            txt = f"{v:+.2f}" if not mark else mark
+            ax.text(j, i, txt, ha="center", va="center", fontsize=7, color="white" if abs(v) > 0.6 * lim else INK2)
+    fig.colorbar(im, ax=ax, shrink=0.8, label="z (SD units)")
+    ax.set_title(title)
+    _save(fig, path)
+    return fig
+
+
+def plot_volcano(emb, feature: str, label_k: int = 8, path=None):
+    """z vs -log10(q) for one feature, with the most extreme significant words labelled."""
+    z = emb.z[feature]
+    q = emb.q[feature].clip(lower=1e-300)
+    y = -np.log10(q)
+    sig = q < 0.05
+    fig, ax = plt.subplots(figsize=(7, 4))
+    ax.scatter(z[~sig], y[~sig], s=8, color=MUTED, alpha=0.4, linewidths=0, label="not significant")
+    ax.scatter(z[sig], y[sig], s=10, color=np.where(z[sig] > 0, RED, BLUE), alpha=0.75, linewidths=0, label="q < 0.05")
+    ax.axhline(-np.log10(0.05), color=INK2, lw=0.8, ls="--")
+    lab = pd.concat([z[sig].nlargest(label_k), z[sig].nsmallest(label_k)]).index
+    for w in lab:
+        ax.annotate(censor(w), (z[w], y[w]), xytext=(3, 2), textcoords="offset points", fontsize=7.5, color=INK)
+    ax.set(title=f"{feature}: effect size vs. significance for every word",
+           xlabel="z  (SD units)", ylabel="-log10(FDR q)")
+    _save(fig, path)
+    return fig
+
+
+def plot_reliability(rel: pd.DataFrame, path=None):
+    s = rel.groupby("feature")["reliability"].agg(["mean", "min", "max"]).sort_values("mean")
+    fig, ax = plt.subplots(figsize=(6, 3.2))
+    ax.barh(s.index, s["mean"], color=BLUE, height=0.6)
+    ax.errorbar(s["mean"], range(len(s)), xerr=[s["mean"] - s["min"], s["max"] - s["mean"]], fmt="none", ecolor=INK2, lw=1)
+    for yy, v in enumerate(s["mean"]):
+        ax.text(0.01, yy, f"{v:.2f}", va="center", fontsize=8, color="white")
+    ax.set(xlim=(0, 1), title="Split-half reliability of z (Spearman-Brown corrected)", xlabel="reliability")
+    ax.grid(axis="y", visible=False)
+    _save(fig, path)
+    return fig
+
+
+def plot_pca_words(scores: pd.DataFrame, loadings: pd.DataFrame, evr, label_words, path=None, color=None, title=None):
+    """Left: words on PC1/PC2 (labelled extremes). Right: how each audio feature loads on PC1/PC2."""
+    fig, (ax, axl) = plt.subplots(1, 2, figsize=(13, 6.4), gridspec_kw={"width_ratios": [1.75, 1]})
+    ax.scatter(scores["PC1"], scores["PC2"], s=5, color=MUTED, alpha=0.25, linewidths=0)
+    lw = [w for w in label_words if w in scores.index]
+    ax.scatter(scores.loc[lw, "PC1"], scores.loc[lw, "PC2"], s=14, color=color or BLUE, zorder=3)
+    for w in lw:
+        ax.annotate(censor(w), (scores.loc[w, "PC1"], scores.loc[w, "PC2"]), xytext=(3, 2),
+                    textcoords="offset points", fontsize=8, color=INK)
+    ax.axhline(0, color=AXIS, lw=0.6)
+    ax.axvline(0, color=AXIS, lw=0.6)
+    ax.set(xlabel=f"PC1 ({evr[0]:.0%} of variance)", ylabel=f"PC2 ({evr[1]:.0%} of variance)",
+           title=title or "Words in the 9-d feature-discrimination space (PCA)")
+
+    for f, (a, b) in loadings[["PC1", "PC2"]].iterrows():
+        axl.annotate("", (a, b), (0, 0), arrowprops=dict(arrowstyle="->", color=ORANGE, lw=1.4))
+        axl.text(a * 1.1, b * 1.1, f, color=INK, fontsize=9, ha="left" if a >= 0 else "right", va="center")
+    lim = 0.75
+    axl.set(xlim=(-lim, lim), ylim=(-lim, lim), xlabel="loading on PC1", ylabel="loading on PC2",
+            title="Feature loadings", aspect="equal")
+    axl.axhline(0, color=AXIS, lw=0.6)
+    axl.axvline(0, color=AXIS, lw=0.6)
+    fig.tight_layout()
+    _save(fig, path)
+    return fig
+
+
+def extreme_words_by_angle(scores: pd.DataFrame, n_sectors: int = 16, per_sector: int = 2) -> list[str]:
+    """Pick label words spread around the PCA plane: the `per_sector` farthest words in each angular sector."""
+    ang = np.arctan2(scores["PC2"], scores["PC1"])
+    rad = np.hypot(scores["PC1"], scores["PC2"])
+    sector = ((ang + np.pi) / (2 * np.pi) * n_sectors).astype(int).clip(0, n_sectors - 1)
+    df = pd.DataFrame({"sector": sector, "rad": rad})
+    return list(df.sort_values("rad", ascending=False).groupby("sector").head(per_sector).index)
+
+
+def plot_raw_vs_residual(z_raw: pd.Series, z_res: pd.Series, feature: str, label_words, path=None):
+    fig, ax = plt.subplots(figsize=(6, 5))
+    ax.scatter(z_raw, z_res, s=6, color=BLUE, alpha=0.3, linewidths=0)
+    lim = np.abs(np.r_[z_raw.values, z_res.values]).max() * 1.05
+    ax.plot([-lim, lim], [-lim, lim], color=AXIS, lw=1, ls="--")
+    for w in label_words:
+        if w in z_raw.index:
+            ax.annotate(censor(w), (z_raw[w], z_res[w]), xytext=(3, 2), textcoords="offset points", fontsize=7.5)
+    r = np.corrcoef(z_raw, z_res)[0, 1]
+    ax.set(xlim=(-lim, lim), ylim=(-lim, lim), xlabel="z (raw features)", ylabel="z (genre-residualised features)",
+           title=f"{feature}: before vs after removing genre  (r = {r:.2f})")
+    _save(fig, path)
+    return fig
