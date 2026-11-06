@@ -242,14 +242,31 @@ def plot_volcano(emb, feature: str, label_k: int = 8, path=None):
 
 
 def plot_reliability(rel: pd.DataFrame, path=None):
-    s = rel.groupby("feature")["reliability"].agg(["mean", "min", "max"]).sort_values("mean")
-    fig, ax = plt.subplots(figsize=(6, 3.2))
-    ax.barh(s.index, s["mean"], color=BLUE, height=0.6)
-    ax.errorbar(s["mean"], range(len(s)), xerr=[s["mean"] - s["min"], s["max"] - s["mean"]], fmt="none", ecolor=INK2, lw=1)
-    for yy, v in enumerate(s["mean"]):
-        ax.text(0.01, yy, f"{v:.2f}", va="center", fontsize=8, color="white")
-    ax.set(xlim=(0, 1), title="Split-half reliability of z (Spearman-Brown corrected)", xlabel="reliability")
+    """Mean split-half reliability per feature (min-max over splits as whiskers).
+
+    If ``rel`` has a ``scheme`` column (e.g. "random albums" vs "by artist"), the schemes are
+    drawn as grouped bars in fixed categorical order with a legend.
+    """
+    if "scheme" not in rel:
+        rel = rel.assign(scheme="random split")
+    schemes = list(dict.fromkeys(rel["scheme"]))
+    s = rel.groupby(["scheme", "feature"])["reliability"].agg(["mean", "min", "max"])
+    order = s.loc[schemes[0]].sort_values("mean").index
+    h = 0.8 / len(schemes)
+    fig, ax = plt.subplots(figsize=(6.5, 0.45 * len(order) + 1.2))
+    y = np.arange(len(order))
+    for k, sch in enumerate(schemes):
+        d = s.loc[sch].reindex(order)
+        yy = y + (k - (len(schemes) - 1) / 2) * h
+        ax.barh(yy, d["mean"], height=h * 0.9, color=CATEGORICAL[k], label=sch)
+        ax.errorbar(d["mean"], yy, xerr=[d["mean"] - d["min"], d["max"] - d["mean"]], fmt="none", ecolor=INK2, lw=0.8)
+        for yi, v in zip(yy, d["mean"]):
+            ax.text(v + 0.012, yi, f"{v:.2f}", va="center", fontsize=7.5, color=INK2)
+    ax.set_yticks(y, order)
+    ax.set(xlim=(0, 1), xlabel="reliability (Spearman-Brown corrected)", title="Split-half reliability of z")
     ax.grid(axis="y", visible=False)
+    if len(schemes) > 1:
+        ax.legend(loc="lower right", fontsize=8)
     _save(fig, path)
     return fig
 

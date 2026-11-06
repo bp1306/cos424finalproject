@@ -102,32 +102,47 @@ def word_feature_embedding(D: sparse.spmatrix, X: pd.DataFrame, vocab) -> WordEm
 # Diagnostics
 # --------------------------------------------------------------------------- #
 def permutation_null(D, X: pd.DataFrame, vocab, n_perm: int = 5, alpha: float = 0.05, seed: int = 0) -> pd.DataFrame:
-    """Shuffle albums' feature rows (breaking text<->audio link) and count 'significant' pairs.
+    """Shuffle albums' feature rows (breaking the text<->audio link) and count 'significant' pairs.
 
-    If the FDR control is behaving, the shuffled data should give ~0 discoveries.
+    Shuffling whole rows keeps the correlations among the features and the co-occurrence
+    structure among words intact, so this checks the FDR procedure under the data's real
+    dependence structure. With no true signal, a calibrated test should give ~0 discoveries.
+    Returns one row per permutation with the total and the per-feature discovery counts.
     """
     rng = np.random.default_rng(seed)
     rows = []
     for b in range(n_perm):
         Xp = X.iloc[rng.permutation(len(X))].reset_index(drop=True)
         emb = word_feature_embedding(D, Xp, vocab)
-        rows.append({"perm": b, "n_significant": int((emb.q < alpha).to_numpy().sum()),
-                     "max_abs_z": float(emb.z.abs().to_numpy().max())})
+        sig = emb.q < alpha
+        row = {"perm": b, "n_significant": int(sig.to_numpy().sum()), "max_abs_z": float(emb.z.abs().to_numpy().max())}
+        row.update({f: int(v) for f, v in sig.sum().items()})
+        rows.append(row)
     return pd.DataFrame(rows)
 
 
-def split_half_reliability(D, X: pd.DataFrame, vocab, n_splits: int = 10, seed: int = 0) -> pd.DataFrame:
-    """How reproducible is z_{w,j}? Split reviews in half at random, compute z on each half,
+def split_half_reliability(D, X: pd.DataFrame, vocab, n_splits: int = 10, seed: int = 0, groups=None) -> pd.DataFrame:
+    """How reproducible is z_{w,j}? Split albums in half at random, compute z on each half,
     and correlate the two estimates across words (per feature). Spearman-Brown corrects the
-    half-sample correlation up to the full-sample reliability.
+    half-sample correlation up to the full-sample reliability: rel = 2r / (1 + r).
+
+    If ``groups`` is given (e.g. artist names), whole groups are assigned to a half, so the
+    same artist never appears on both sides. That guards against reliability being inflated
+    by artist-specific vocabulary repeating across an artist's reviews.
     """
     rng = np.random.default_rng(seed)
     D = sparse.csr_matrix(D)
     n = D.shape[0]
+    codes = None if groups is None else pd.Series(groups).astype("category").cat.codes.to_numpy()
     out = []
     for s in range(n_splits):
-        perm = rng.permutation(n)
-        a, b = np.sort(perm[: n // 2]), np.sort(perm[n // 2:])
+        if codes is None:
+            in_a = np.zeros(n, bool)
+            in_a[rng.permutation(n)[: n // 2]] = True
+        else:
+            ug = np.unique(codes)
+            in_a = np.isin(codes, rng.permutation(ug)[: len(ug) // 2])
+        a, b = np.where(in_a)[0], np.where(~in_a)[0]
         za = word_feature_embedding(D[a], X.iloc[a].reset_index(drop=True), vocab).z
         zb = word_feature_embedding(D[b], X.iloc[b].reset_index(drop=True), vocab).z
         for f in X.columns:
