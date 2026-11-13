@@ -10,20 +10,24 @@ This gives each word a 9-dimensional "feature-discrimination" vector. We then te
 
 **Start here → [`analysis.ipynb`](analysis.ipynb)**. This is the main notebook, committed with all outputs. All implementation logic lives in `src/pfspot/`. The notebook only calls it.
 
+**Second analysis → [`analysis_graph_embedding.ipynb`](analysis_graph_embedding.ipynb)**. A graph embedding of the vocabulary. Albums are linked to their 10 nearest neighbours in Spotify-feature space (A). Words are linked through neighbouring albums (Wᵀ A W). The word graph is then re-weighted with PPMI and factorised with truncated SVD. The notebook validates the embedding against a shuffled-feature null, across artist-disjoint halves, and by predicting held-out albums' audio features, then clusters the vocabulary and connects words back to albums.
+
 ## Repository layout
 
 ```
 analysis.ipynb            main notebook: descriptive stats, preprocessing, EDA, embedding, findings
+analysis_graph_embedding.ipynb   second notebook: album kNN graph -> word graph -> PPMI -> SVD embedding
 src/pfspot/
   data.py                 loaders for the Pitchfork SQLite DB + Spotify CSV; join-key normalisation
   preprocess.py           data-quality flags, merge/cleaning funnel, standardisation, genre residualisation
   text.py                 binary document-term matrix, proper-noun (capitalisation) filter
   embedding.py            z_{w,j}, Welch SE, BH-FDR, permutation null, split-half reliability, PCA, neighbours
+  graph.py                album kNN graph, word graph W^T A W, PPMI, truncated SVD, stability, held-out prediction
   viz.py                  all figures
   pipeline.py             end-to-end pipeline (used by scripts/run_pipeline.py)
 scripts/run_pipeline.py   CLI: runs everything and writes CSVs to data/processed/
 tests/                    correctness test of the vectorised estimator vs a naive loop
-figures/                  PNGs written by the notebook
+figures/                  PNGs written by the notebooks (figures/graph/ for the second notebook)
 data/raw/                 (git-ignored) raw inputs, see below
 data/processed/           (git-ignored) outputs
 ```
@@ -47,7 +51,7 @@ pip install -r requirements.txt
 jupyter lab analysis.ipynb
 ```
 
-Or run headless (~35 s):
+Or run headless (~35 s for `analysis.ipynb`; the graph notebook takes a few minutes, plus ~15 min the first time for the cached held-out evaluation):
 
 ```bash
 jupyter nbconvert --to notebook --execute --inplace analysis.ipynb
