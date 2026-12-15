@@ -6,3 +6,8 @@ matplotlib>=3.8
 jupyter
 nbconvert
 pytest
+pyarrow
+tabulate
+# for scripts/run_contrastive.py and scripts/run_language.py only (their results are cached in data/processed/)
+torch
+sentence-transformers

@@ -6,30 +6,52 @@ For every word $w$ and standardised audio feature $X_j$ we compute
 
 $$z_{w,j} = \mathbb{E}[X_j \mid w \text{ appears}] - \mathbb{E}[X_j \mid w \text{ does not appear}]$$
 
-This gives each word a 9-dimensional "feature-discrimination" vector. We then test it (FDR, permutation null, split-half reliability), study its geometry (PCA, nearest neighbours), and separate genre from description (genre-residualised features).
+This gives each word a 9-dimensional profile. We test it (FDR, shuffled-data null, split-half reliability), predict held-out albums' sound from review text, separate genre from description, build a graph embedding of the vocabulary, and compare musical with linguistic word similarity.
 
-**Start here → [`analysis.ipynb`](analysis.ipynb)**. This is the main notebook, committed with all outputs. All implementation logic lives in `src/pfspot/`. The notebook only calls it.
+**Start here → [`final_analysis.ipynb`](final_analysis.ipynb)**. This is the single main notebook, with all outputs. All implementation logic lives in `src/pfspot/`.
 
-**Second analysis → [`analysis_graph_embedding.ipynb`](analysis_graph_embedding.ipynb)**. A graph embedding of the vocabulary. Albums are linked to their 10 nearest neighbours in Spotify-feature space (A). Words are linked through neighbouring albums (Wᵀ A W). The word graph is then re-weighted with PPMI and factorised with truncated SVD. The notebook validates the embedding against a shuffled-feature null, across artist-disjoint halves, and by predicting held-out albums' audio features, then clusters the vocabulary and connects words back to albums.
+**Checking the results → [`VERIFICATION.md`](VERIFICATION.md)**. Every appendix notebook has been re-executed from the raw data and matches its committed output, and the core results have been recomputed independently (`verification/`). The guide lists every headline number with where it comes from and how to check it by hand.
+
+**Contributions → [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md)**.
+
+The five appendix notebooks go into more detail on individual methods:
+
+| notebook | content |
+|---|---|
+| `analysis.ipynb` | data exploration, word–feature profiles and their checks |
+| `analysis_genre_embedding.ipynb` | within-genre profiles, cross-genre agreement, heterogeneity tests |
+| `analysis_graph_embedding.ipynb` | graph embedding (album kNN graph → Wᵀ A W → PPMI → SVD), validation, clusters |
+| `analysis_contrastive_encoder.ipynb` | CLIP-style contrastive encoder, original single-seed run (needs `torch`) |
+| `knn_analysis.ipynb` | which word neighbourhoods survive genre adjustment |
 
 ## Repository layout
 
 ```
-analysis.ipynb            main notebook: descriptive stats, preprocessing, EDA, embedding, findings
-analysis_graph_embedding.ipynb   second notebook: album kNN graph -> word graph -> PPMI -> SVD embedding
+final_analysis.ipynb      main notebook (research question, four sub-questions, robustness, conclusions)
+analysis*.ipynb           appendix notebooks (see above)
 src/pfspot/
   data.py                 loaders for the Pitchfork SQLite DB + Spotify CSV; join-key normalisation
   preprocess.py           data-quality flags, merge/cleaning funnel, standardisation, genre residualisation
   text.py                 binary document-term matrix, proper-noun (capitalisation) filter
   embedding.py            z_{w,j}, Welch SE, BH-FDR, permutation null, split-half reliability, PCA, neighbours
+  genre.py, viz_genre.py  within-genre profiles, agreement, heterogeneity (Cochran's Q / I²)
   graph.py                album kNN graph, word graph W^T A W, PPMI, truncated SVD, stability, held-out prediction
-  viz.py                  all figures
-  pipeline.py             end-to-end pipeline (used by scripts/run_pipeline.py)
-scripts/run_pipeline.py   CLI: runs everything and writes CSVs to data/processed/
-tests/                    correctness test of the vectorised estimator vs a naive loop
-figures/                  PNGs written by the notebooks (figures/graph/ for the second notebook)
+  regularized.py          nested ridge vs lasso / elastic net
+  language.py             language-model word vectors, method-agreement matrix, acoustic-synonym search
+  robustness.py           uncertain-match check, leakage-free held-out prediction, chronological split
+  report.py               loads cached results and builds summary tables for final_analysis.ipynb
+  contrastive.py          contrastive encoder: validation split, refit, several seeds, ridge baseline
+  neighbors.py            cosine neighbourhoods, overlap and stability (knn_analysis)
+  viz.py                  figures
+  pipeline.py             end-to-end pipeline
+scripts/                  slow computations cached to data/processed/ (run_regularized, run_robustness, run_contrastive, run_language),
+                          verification tools (verify_notebook.py, sanity_checks.py) and build_final_notebook.py
+verification/             reports of the automated checks (see VERIFICATION.md)
+data/external/            word-similarity benchmarks and the WordNet adjective list, with sources
+tests/                    estimator, graph, genre and robustness tests
+figures/                  PNGs written by the notebooks (figures/final/ for the main notebook)
 data/raw/                 (git-ignored) raw inputs, see below
-data/processed/           (git-ignored) outputs
+data/processed/           cached results used by the notebooks
 ```
 
 ## Data
