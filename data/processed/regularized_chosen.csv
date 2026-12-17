@@ -1,0 +1,91 @@
+fold,target,alpha,at_grid_edge,model,l1_ratio,n_nonzero,feature
+0,0,1000.0,False,ridge,,,danceability
+0,1,1000.0,False,ridge,,,energy
+0,2,1000.0,False,ridge,,,loudness
+0,3,1000.0,False,ridge,,,speechiness
+0,4,1000.0,False,ridge,,,acousticness
+0,5,1000.0,False,ridge,,,instrumentalness
+0,6,1000.0,False,ridge,,,liveness
+0,7,1000.0,False,ridge,,,valence
+0,8,1000.0,False,ridge,,,tempo
+1,0,1000.0,False,ridge,,,danceability
+1,1,1000.0,False,ridge,,,energy
+1,2,1000.0,False,ridge,,,loudness
+1,3,1000.0,False,ridge,,,speechiness
+1,4,1000.0,False,ridge,,,acousticness
+1,5,1000.0,False,ridge,,,instrumentalness
+1,6,1000.0,False,ridge,,,liveness
+1,7,1000.0,False,ridge,,,valence
+1,8,1000.0,False,ridge,,,tempo
+2,0,1000.0,False,ridge,,,danceability
+2,1,1000.0,False,ridge,,,energy
+2,2,1000.0,False,ridge,,,loudness
+2,3,1000.0,False,ridge,,,speechiness
+2,4,1000.0,False,ridge,,,acousticness
+2,5,1000.0,False,ridge,,,instrumentalness
+2,6,1000.0,False,ridge,,,liveness
+2,7,1000.0,False,ridge,,,valence
+2,8,1000.0,False,ridge,,,tempo
+3,0,1000.0,False,ridge,,,danceability
+3,1,1000.0,False,ridge,,,energy
+3,2,1000.0,False,ridge,,,loudness
+3,3,1000.0,False,ridge,,,speechiness
+3,4,1000.0,False,ridge,,,acousticness
+3,5,1000.0,False,ridge,,,instrumentalness
+3,6,1000.0,False,ridge,,,liveness
+3,7,1000.0,False,ridge,,,valence
+3,8,1000.0,False,ridge,,,tempo
+4,0,1000.0,False,ridge,,,danceability
+4,1,1000.0,False,ridge,,,energy
+4,2,1000.0,False,ridge,,,loudness
+4,3,1000.0,False,ridge,,,speechiness
+4,4,1000.0,False,ridge,,,acousticness
+4,5,1000.0,False,ridge,,,instrumentalness
+4,6,1000.0,False,ridge,,,liveness
+4,7,1000.0,False,ridge,,,valence
+4,8,1000.0,False,ridge,,,tempo
+0,0,0.02630214446579892,,lasso / elastic net,0.1,580.0,danceability
+0,1,0.024839414631820995,,lasso / elastic net,0.1,693.0,energy
+0,2,0.024793866630778805,,lasso / elastic net,0.1,710.0,loudness
+0,3,0.023525073664839965,,lasso / elastic net,0.1,722.0,speechiness
+0,4,0.0249016452567399,,lasso / elastic net,0.1,711.0,acousticness
+0,5,0.030905982900972722,,lasso / elastic net,0.1,480.0,instrumentalness
+0,6,0.03653006765328635,,lasso / elastic net,0.1,347.0,liveness
+0,7,0.02273849738633441,,lasso / elastic net,0.1,843.0,valence
+0,8,0.03183930383574639,,lasso / elastic net,0.1,402.0,tempo
+1,0,0.026565499246924168,,lasso / elastic net,0.1,578.0,danceability
+1,1,0.026202249343271956,,lasso / elastic net,0.1,683.0,energy
+1,2,0.025075620007565934,,lasso / elastic net,0.1,677.0,loudness
+1,3,0.023509780798845224,,lasso / elastic net,0.1,775.0,speechiness
+1,4,0.024114797673636654,,lasso / elastic net,0.1,750.0,acousticness
+1,5,0.02948452671027055,,lasso / elastic net,0.1,498.0,instrumentalness
+1,6,0.026850935873400986,,lasso / elastic net,0.1,599.0,liveness
+1,7,0.020229584195008213,,lasso / elastic net,0.1,914.0,valence
+1,8,0.030266473144460154,,lasso / elastic net,0.1,471.0,tempo
+2,0,0.02575431203164142,,lasso / elastic net,0.1,613.0,danceability
+2,1,0.019383200144784063,,lasso / elastic net,0.1,986.0,energy
+2,2,0.025013986967761203,,lasso / elastic net,0.1,669.0,loudness
+2,3,0.023019400423386314,,lasso / elastic net,0.1,762.0,speechiness
+2,4,0.01939560935676086,,lasso / elastic net,0.1,1022.0,acousticness
+2,5,0.03071297803682601,,lasso / elastic net,0.1,491.0,instrumentalness
+2,6,0.03560582784789021,,lasso / elastic net,0.1,371.0,liveness
+2,7,0.023280374119699257,,lasso / elastic net,0.1,763.0,valence
+2,8,0.03275506773017536,,lasso / elastic net,0.1,440.0,tempo
+3,0,0.026018399686361177,,lasso / elastic net,0.1,618.0,danceability
+3,1,0.018655445414122042,,lasso / elastic net,0.1,1028.0,energy
+3,2,0.024533284722115422,,lasso / elastic net,0.1,712.0,loudness
+3,3,0.022976038523426712,,lasso / elastic net,0.1,779.0,speechiness
+3,4,0.017878284385391043,,lasso / elastic net,0.1,1135.0,acousticness
+3,5,0.029702322435080454,,lasso / elastic net,0.1,534.0,instrumentalness
+3,6,0.036430183608024316,,lasso / elastic net,0.1,335.0,liveness
+3,7,0.0221050747692416,,lasso / elastic net,0.1,821.0,valence
+3,8,0.0329046641292482,,lasso / elastic net,0.1,419.0,tempo
+4,0,0.021495912251606953,,lasso / elastic net,0.1,819.0,danceability
+4,1,0.02449004373917102,,lasso / elastic net,0.1,724.0,energy
+4,2,0.024844694162095626,,lasso / elastic net,0.1,691.0,loudness
+4,3,0.023054163615301635,,lasso / elastic net,0.1,744.0,speechiness
+4,4,0.024293492241171208,,lasso / elastic net,0.1,758.0,acousticness
+4,5,0.029770475269806362,,lasso / elastic net,0.1,504.0,instrumentalness
+4,6,0.03457152875213213,,lasso / elastic net,0.1,366.0,liveness
+4,7,0.02327685289215103,,lasso / elastic net,0.1,792.0,valence
+4,8,0.03871347323971846,,lasso / elastic net,0.1,323.0,tempo

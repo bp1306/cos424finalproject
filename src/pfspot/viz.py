@@ -115,7 +115,7 @@ def plot_feature_distributions(df: pd.DataFrame, features, path=None):
     return fig
 
 
-def plot_corr_heatmap(corr: pd.DataFrame, title: str, path=None, annot=True, figsize=(6.5, 5.5)):
+def plot_corr_heatmap(corr: pd.DataFrame, title: str, path=None, annot=True, figsize=(6.5, 5.5), cbar_label="Pearson r"):
     fig, ax = plt.subplots(figsize=figsize)
     im = ax.imshow(corr.values, cmap=DIV_CMAP, norm=TwoSlopeNorm(0, -1, 1))
     ax.set_xticks(range(corr.shape[1]), corr.columns, rotation=45, ha="right")
@@ -127,7 +127,7 @@ def plot_corr_heatmap(corr: pd.DataFrame, title: str, path=None, annot=True, fig
                 v = corr.values[i, j]
                 ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=7.5,
                         color="white" if abs(v) > 0.6 else INK)
-    fig.colorbar(im, ax=ax, shrink=0.75, label="Pearson r")
+    fig.colorbar(im, ax=ax, shrink=0.75, label=cbar_label)
     ax.set_title(title)
     _save(fig, path)
     return fig
@@ -318,5 +318,131 @@ def plot_raw_vs_residual(z_raw: pd.Series, z_res: pd.Series, feature: str, label
     r = np.corrcoef(z_raw, z_res)[0, 1]
     ax.set(xlim=(-lim, lim), ylim=(-lim, lim), xlabel="z (raw features)", ylabel="z (genre-residualised features)",
            title=f"{feature}: before vs after removing genre  (r = {r:.2f})")
+    _save(fig, path)
+    return fig
+
+
+# --------------------------------------------------------------------------- #
+# Graph-embedding figures (analysis_graph_embedding.ipynb)
+# --------------------------------------------------------------------------- #
+def plot_spectrum(S_real, S_null, n_keep: int, path=None, n_show: int = 40):
+    """Singular values of the real PPMI matrix vs embeddings built on shuffled features."""
+    S_null = np.atleast_2d(S_null)
+    x = np.arange(1, n_show + 1)
+    fig, ax = plt.subplots(figsize=(7.5, 3.8))
+    lo, hi = S_null[:, :n_show].min(0), S_null[:, :n_show].max(0)
+    ax.fill_between(x, lo, hi, color=MUTED, alpha=0.35, linewidth=0, label="shuffled features (range)")
+    ax.plot(x, S_null[:, :n_show].mean(0), color=MUTED, lw=1.2)
+    ax.plot(x, S_real[:n_show], color=BLUE, lw=2, marker="o", ms=4, label="real album graph")
+    ax.axvspan(1.5, n_keep + 1.5, color=BLUE, alpha=0.07, linewidth=0)
+    ax.annotate("1st component:\nword frequency", (1, S_real[0]), xytext=(10, -10), textcoords="offset points",
+                fontsize=8, color=INK2, va="top")
+    ax.text(n_keep / 2 + 1.5, S_real[1] * 1.15, f"kept: components 2–{n_keep + 1}",
+            ha="center", fontsize=8.5, color=INK2)
+    ax.set_yscale("log")
+    ax.set(xlabel="component", ylabel="singular value (log scale)", title="Spectrum of the PPMI word graph")
+    ax.legend(loc="upper right", fontsize=8)
+    _save(fig, path)
+    return fig
+
+
+def plot_probe(r2: pd.DataFrame, path=None, title="How well do the word vectors encode each audio feature?",
+               xlim=(0, 1.05), xlabel="cross-validated R²", fmt="{:.2f}"):
+    """Grouped horizontal bars: one bar per embedding (columns of r2) for each feature (rows)."""
+    order = r2.iloc[:, 0].sort_values().index
+    n = r2.shape[1]
+    h = 0.8 / n
+    y = np.arange(len(order))
+    fig, ax = plt.subplots(figsize=(7, 0.5 * len(order) + 1.3))
+    for k, col in enumerate(r2.columns):
+        yy = y + ((n - 1) / 2 - k) * h
+        v = r2.loc[order, col]
+        ax.barh(yy, v, height=h * 0.9, color=CATEGORICAL[k], label=col)
+        for yi, vi in zip(yy, v):
+            ax.text(max(vi, 0) + 0.01 * xlim[1], yi, fmt.format(vi), va="center", fontsize=7.5, color=INK2)
+    ax.set_yticks(y, order)
+    ax.set(xlim=xlim, xlabel=xlabel, title=title)
+    ax.grid(axis="y", visible=False)
+    ax.legend(loc="lower right", fontsize=8)
+    _save(fig, path)
+    return fig
+
+
+def plot_word_map(xy: pd.DataFrame, color: pd.Series, cluster_labels: pd.Series | None = None,
+                  cluster_names: dict | None = None, title: str = "", cbar_label: str = "", path=None,
+                  label_words=None, label_offsets: dict | None = None):
+    """2-D map of words (e.g. t-SNE), coloured by a signed value with a diverging scale."""
+    lim = np.nanquantile(np.abs(color.values), 0.98)
+    fig, ax = plt.subplots(figsize=(8.5, 7.5))
+    sc = ax.scatter(xy.iloc[:, 0], xy.iloc[:, 1], c=color.reindex(xy.index), cmap=DIV_CMAP,
+                    norm=TwoSlopeNorm(0, -lim, lim), s=7, linewidths=0, alpha=0.85)
+    if cluster_labels is not None and cluster_names:
+        for c, name in cluster_names.items():
+            pts = xy[cluster_labels.reindex(xy.index) == c]
+            if len(pts):
+                cx, cy = pts.iloc[:, 0].median(), pts.iloc[:, 1].median()
+                ax.text(cx, cy, name, ha="center", va="center", fontsize=8.5, color=INK, fontweight="bold",
+                        bbox=dict(boxstyle="round,pad=0.25", fc=SURFACE, ec=AXIS, lw=0.6, alpha=0.85))
+    if label_words:                      # ringed example words with leader lines (offsets in points)
+        offs = label_offsets or {}
+        for w in [w for w in label_words if w in xy.index]:
+            x, y = xy.loc[w].iloc[0], xy.loc[w].iloc[1]
+            ax.scatter([x], [y], s=34, facecolor="none", edgecolor=INK, linewidths=1.2, zorder=4)
+            dx, dy = offs.get(w, (6, 6))
+            ax.annotate(censor(w), (x, y), xytext=(dx, dy), textcoords="offset points", fontsize=9.5,
+                        fontstyle="italic", color=INK, zorder=5,
+                        bbox=dict(boxstyle="round,pad=0.15", fc=SURFACE, ec="none", alpha=0.8),
+                        arrowprops=dict(arrowstyle="-", color=INK2, lw=0.6))
+    ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
+    for s in ("left", "bottom"):
+        ax.spines[s].set_visible(False)
+    fig.colorbar(sc, ax=ax, shrink=0.6, label=cbar_label)
+    ax.set_title(title)
+    _save(fig, path)
+    return fig
+
+
+def plot_profile_heatmap(means: pd.DataFrame, title: str, path=None, cbar_label="mean z (SD units)"):
+    """Rows x features heatmap of signed values (e.g. cluster mean z-profiles)."""
+    lim = np.nanmax(np.abs(means.values))
+    fig, ax = plt.subplots(figsize=(8.5, 0.42 * len(means) + 1.6))
+    im = ax.imshow(means.values, cmap=DIV_CMAP, norm=TwoSlopeNorm(0, -lim, lim), aspect="auto")
+    ax.set_xticks(range(means.shape[1]), means.columns, rotation=40, ha="right")
+    ax.set_yticks(range(means.shape[0]), means.index)
+    ax.grid(False)
+    for i in range(means.shape[0]):
+        for j in range(means.shape[1]):
+            v = means.values[i, j]
+            ax.text(j, i, f"{v:+.2f}", ha="center", va="center", fontsize=7.5, color="white" if abs(v) > 0.65 * lim else INK)
+    fig.colorbar(im, ax=ax, shrink=0.8, label=cbar_label)
+    ax.set_title(title)
+    _save(fig, path)
+    return fig
+
+
+def plot_heldout(res: pd.DataFrame, path=None):
+    """Mean held-out R² per model (bars) with the range over folds (whiskers)."""
+    per_fold = res.groupby(["model", "fold"])["r2"].mean().unstack()
+    s = pd.DataFrame({"mean": per_fold.mean(1), "min": per_fold.min(1), "max": per_fold.max(1)}).sort_values("mean")
+    fig, ax = plt.subplots(figsize=(7, 0.5 * len(s) + 1.2))
+    colors = [BLUE if "graph embedding" in m else MUTED for m in s.index]
+    ax.barh(s.index, s["mean"], color=colors, height=0.62)
+    ax.errorbar(s["mean"], range(len(s)), xerr=[s["mean"] - s["min"], s["max"] - s["mean"]], fmt="none", ecolor=INK2, lw=1)
+    for y, v in enumerate(s["mean"]):
+        ax.text(s["max"].iloc[y] + 0.005, y, f"{v:.3f}", va="center", fontsize=8, color=INK2)
+    ax.set(xlabel="held-out R² (mean over the 9 features)", xlim=(0, s["max"].max() * 1.2),
+           title="Predicting unseen albums' audio features from their review")
+    ax.grid(axis="y", visible=False)
+    _save(fig, path)
+    return fig
+
+
+def plot_validation_curves(hist: pd.DataFrame, path=None):
+    """Validation median rank by epoch, one line per seed (contrastive encoder early stopping)."""
+    fig, ax = plt.subplots(figsize=(6.5, 3))
+    for s, h in hist.groupby("seed"):
+        ax.plot(h.epoch, h.val_median_rank, lw=1.5, label=f"seed {s}")
+    ax.set(xlabel="epoch", ylabel="validation median rank (lower is better)", title="Early stopping on the validation period")
+    ax.legend(fontsize=8, ncol=5, loc="upper right")
     _save(fig, path)
     return fig

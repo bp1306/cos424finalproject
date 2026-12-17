@@ -1,0 +1,109 @@
+split,subset,model,feature,r2
+chronological,all test albums,genre tags,danceability,0.20648209960668984
+chronological,all test albums,genre tags,energy,0.06627965795351243
+chronological,all test albums,genre tags,loudness,0.0648623640615571
+chronological,all test albums,genre tags,speechiness,0.24765155098749791
+chronological,all test albums,genre tags,acousticness,0.08197426170207922
+chronological,all test albums,genre tags,instrumentalness,0.1695808334840756
+chronological,all test albums,genre tags,liveness,0.03013538060176013
+chronological,all test albums,genre tags,valence,0.046411209844158585
+chronological,all test albums,genre tags,tempo,0.006874414327131317
+chronological,unseen artists,genre tags,danceability,0.18686285883260811
+chronological,unseen artists,genre tags,energy,0.0676645048690031
+chronological,unseen artists,genre tags,loudness,0.06328654741155204
+chronological,unseen artists,genre tags,speechiness,0.23020178934313718
+chronological,unseen artists,genre tags,acousticness,0.07332342324852925
+chronological,unseen artists,genre tags,instrumentalness,0.16528210632623364
+chronological,unseen artists,genre tags,liveness,0.0326098890009211
+chronological,unseen artists,genre tags,valence,0.019553210515755648
+chronological,unseen artists,genre tags,tempo,0.01233741963439372
+chronological,all test albums,text-only graph,danceability,0.08397104920452181
+chronological,all test albums,text-only graph,energy,0.12816250360313974
+chronological,all test albums,text-only graph,loudness,0.1398626768086223
+chronological,all test albums,text-only graph,speechiness,0.11341774860550924
+chronological,all test albums,text-only graph,acousticness,0.1221889562669558
+chronological,all test albums,text-only graph,instrumentalness,0.1745574552348117
+chronological,all test albums,text-only graph,liveness,0.04130935107403155
+chronological,all test albums,text-only graph,valence,0.05297955805871335
+chronological,all test albums,text-only graph,tempo,0.02266759918606931
+chronological,unseen artists,text-only graph,danceability,0.08579861462497218
+chronological,unseen artists,text-only graph,energy,0.14256934838437652
+chronological,unseen artists,text-only graph,loudness,0.15283942237882508
+chronological,unseen artists,text-only graph,speechiness,0.08408468756981446
+chronological,unseen artists,text-only graph,acousticness,0.1327315746957528
+chronological,unseen artists,text-only graph,instrumentalness,0.1828335794427559
+chronological,unseen artists,text-only graph,liveness,0.04627802420696603
+chronological,unseen artists,text-only graph,valence,0.04063274759371105
+chronological,unseen artists,text-only graph,tempo,0.019319449161091407
+chronological,all test albums,z-profiles,danceability,0.31350253934044225
+chronological,all test albums,z-profiles,energy,0.26291190839943535
+chronological,all test albums,z-profiles,loudness,0.22756294683384415
+chronological,all test albums,z-profiles,speechiness,0.29438036650056665
+chronological,all test albums,z-profiles,acousticness,0.25038901011078796
+chronological,all test albums,z-profiles,instrumentalness,0.24314105632333116
+chronological,all test albums,z-profiles,liveness,-0.01248308643142626
+chronological,all test albums,z-profiles,valence,0.21444421606626562
+chronological,all test albums,z-profiles,tempo,-0.014036784330323515
+chronological,unseen artists,z-profiles,danceability,0.29424687159386165
+chronological,unseen artists,z-profiles,energy,0.2585207975665804
+chronological,unseen artists,z-profiles,loudness,0.20592776133905522
+chronological,unseen artists,z-profiles,speechiness,0.2798310471672768
+chronological,unseen artists,z-profiles,acousticness,0.2395852242415193
+chronological,unseen artists,z-profiles,instrumentalness,0.25798942166707195
+chronological,unseen artists,z-profiles,liveness,-0.022526816841508923
+chronological,unseen artists,z-profiles,valence,0.19180888490218573
+chronological,unseen artists,z-profiles,tempo,-0.03254384578894398
+chronological,all test albums,bag of words,danceability,0.297632479797622
+chronological,all test albums,bag of words,energy,0.2728853535249881
+chronological,all test albums,bag of words,loudness,0.23868871699846483
+chronological,all test albums,bag of words,speechiness,0.3006857859129899
+chronological,all test albums,bag of words,acousticness,0.25875351569805427
+chronological,all test albums,bag of words,instrumentalness,0.25425893320575954
+chronological,all test albums,bag of words,liveness,0.0847855810955852
+chronological,all test albums,bag of words,valence,0.20984289005987944
+chronological,all test albums,bag of words,tempo,0.06881968886749623
+chronological,unseen artists,bag of words,danceability,0.28410749986348627
+chronological,unseen artists,bag of words,energy,0.2591746490369453
+chronological,unseen artists,bag of words,loudness,0.2276694646365608
+chronological,unseen artists,bag of words,speechiness,0.29343377819051697
+chronological,unseen artists,bag of words,acousticness,0.2362400877194034
+chronological,unseen artists,bag of words,instrumentalness,0.26446239645118774
+chronological,unseen artists,bag of words,liveness,0.0813675131396332
+chronological,unseen artists,bag of words,valence,0.18716953226174704
+chronological,unseen artists,bag of words,tempo,0.05624899722103793
+chronological,all test albums,graph embedding,danceability,0.3126366866249284
+chronological,all test albums,graph embedding,energy,0.2832620632488716
+chronological,all test albums,graph embedding,loudness,0.2489470134214884
+chronological,all test albums,graph embedding,speechiness,0.3023196669297533
+chronological,all test albums,graph embedding,acousticness,0.2649364280305829
+chronological,all test albums,graph embedding,instrumentalness,0.26718752277821367
+chronological,all test albums,graph embedding,liveness,0.08065624487097889
+chronological,all test albums,graph embedding,valence,0.19447095066571618
+chronological,all test albums,graph embedding,tempo,0.06982114065380107
+chronological,unseen artists,graph embedding,danceability,0.2985616125165744
+chronological,unseen artists,graph embedding,energy,0.2817022319823306
+chronological,unseen artists,graph embedding,loudness,0.24009474294610356
+chronological,unseen artists,graph embedding,speechiness,0.28917059404931245
+chronological,unseen artists,graph embedding,acousticness,0.25374331990865173
+chronological,unseen artists,graph embedding,instrumentalness,0.2822110430182082
+chronological,unseen artists,graph embedding,liveness,0.06785893929262299
+chronological,unseen artists,graph embedding,valence,0.17139649779531552
+chronological,unseen artists,graph embedding,tempo,0.06185389401511743
+chronological,all test albums,genre + graph embedding,danceability,0.33109715743505197
+chronological,all test albums,genre + graph embedding,energy,0.2826975486700011
+chronological,all test albums,genre + graph embedding,loudness,0.2459436143538818
+chronological,all test albums,genre + graph embedding,speechiness,0.33173930237019134
+chronological,all test albums,genre + graph embedding,acousticness,0.2718931942047572
+chronological,all test albums,genre + graph embedding,instrumentalness,0.2774579192266552
+chronological,all test albums,genre + graph embedding,liveness,0.08223134350177008
+chronological,all test albums,genre + graph embedding,valence,0.1994007964797232
+chronological,all test albums,genre + graph embedding,tempo,0.07028894459919355
+chronological,unseen artists,genre + graph embedding,danceability,0.30759978106140506
+chronological,unseen artists,genre + graph embedding,energy,0.28290835021489213
+chronological,unseen artists,genre + graph embedding,loudness,0.23674656602621635
+chronological,unseen artists,genre + graph embedding,speechiness,0.31455407373240196
+chronological,unseen artists,genre + graph embedding,acousticness,0.2586069329888594
+chronological,unseen artists,genre + graph embedding,instrumentalness,0.28426057608679023
+chronological,unseen artists,genre + graph embedding,liveness,0.07109879852483525
+chronological,unseen artists,genre + graph embedding,valence,0.16567204688442194
+chronological,unseen artists,genre + graph embedding,tempo,0.06591901880061868

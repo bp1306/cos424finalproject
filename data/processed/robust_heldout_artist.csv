@@ -1,0 +1,541 @@
+split,subset,model,feature,r2
+artist fold 0,all test albums,genre tags,danceability,0.13245453366985627
+artist fold 0,all test albums,genre tags,energy,0.052554027614905796
+artist fold 0,all test albums,genre tags,loudness,0.03561765011216933
+artist fold 0,all test albums,genre tags,speechiness,0.17465995241208243
+artist fold 0,all test albums,genre tags,acousticness,0.0738476294140642
+artist fold 0,all test albums,genre tags,instrumentalness,0.09983484834196132
+artist fold 0,all test albums,genre tags,liveness,0.01880746183882831
+artist fold 0,all test albums,genre tags,valence,0.05107055907962277
+artist fold 0,all test albums,genre tags,tempo,0.0167027480130284
+artist fold 0,unseen artists,genre tags,danceability,0.13245453366985627
+artist fold 0,unseen artists,genre tags,energy,0.052554027614905796
+artist fold 0,unseen artists,genre tags,loudness,0.03561765011216933
+artist fold 0,unseen artists,genre tags,speechiness,0.17465995241208243
+artist fold 0,unseen artists,genre tags,acousticness,0.0738476294140642
+artist fold 0,unseen artists,genre tags,instrumentalness,0.09983484834196132
+artist fold 0,unseen artists,genre tags,liveness,0.01880746183882831
+artist fold 0,unseen artists,genre tags,valence,0.05107055907962277
+artist fold 0,unseen artists,genre tags,tempo,0.0167027480130284
+artist fold 0,all test albums,text-only graph,danceability,0.0726079037655738
+artist fold 0,all test albums,text-only graph,energy,0.10167217327187861
+artist fold 0,all test albums,text-only graph,loudness,0.11256118977041518
+artist fold 0,all test albums,text-only graph,speechiness,0.11338489130620666
+artist fold 0,all test albums,text-only graph,acousticness,0.08851279559845981
+artist fold 0,all test albums,text-only graph,instrumentalness,0.15250260161341067
+artist fold 0,all test albums,text-only graph,liveness,0.041472904665168064
+artist fold 0,all test albums,text-only graph,valence,0.11971935840149428
+artist fold 0,all test albums,text-only graph,tempo,0.022560809199588805
+artist fold 0,unseen artists,text-only graph,danceability,0.0726079037655738
+artist fold 0,unseen artists,text-only graph,energy,0.10167217327187861
+artist fold 0,unseen artists,text-only graph,loudness,0.11256118977041518
+artist fold 0,unseen artists,text-only graph,speechiness,0.11338489130620666
+artist fold 0,unseen artists,text-only graph,acousticness,0.08851279559845981
+artist fold 0,unseen artists,text-only graph,instrumentalness,0.15250260161341067
+artist fold 0,unseen artists,text-only graph,liveness,0.041472904665168064
+artist fold 0,unseen artists,text-only graph,valence,0.11971935840149428
+artist fold 0,unseen artists,text-only graph,tempo,0.022560809199588805
+artist fold 0,all test albums,z-profiles,danceability,0.2387525143180963
+artist fold 0,all test albums,z-profiles,energy,0.24069955010568567
+artist fold 0,all test albums,z-profiles,loudness,0.18497812844279415
+artist fold 0,all test albums,z-profiles,speechiness,0.25155902733954316
+artist fold 0,all test albums,z-profiles,acousticness,0.22211916684562372
+artist fold 0,all test albums,z-profiles,instrumentalness,0.18937809806921346
+artist fold 0,all test albums,z-profiles,liveness,-0.023768850272375408
+artist fold 0,all test albums,z-profiles,valence,0.19093353533625224
+artist fold 0,all test albums,z-profiles,tempo,0.006216819341904767
+artist fold 0,unseen artists,z-profiles,danceability,0.2387525143180963
+artist fold 0,unseen artists,z-profiles,energy,0.24069955010568567
+artist fold 0,unseen artists,z-profiles,loudness,0.18497812844279415
+artist fold 0,unseen artists,z-profiles,speechiness,0.25155902733954316
+artist fold 0,unseen artists,z-profiles,acousticness,0.22211916684562372
+artist fold 0,unseen artists,z-profiles,instrumentalness,0.18937809806921346
+artist fold 0,unseen artists,z-profiles,liveness,-0.023768850272375408
+artist fold 0,unseen artists,z-profiles,valence,0.19093353533625224
+artist fold 0,unseen artists,z-profiles,tempo,0.006216819341904767
+artist fold 0,all test albums,bag of words,danceability,0.2296268324947257
+artist fold 0,all test albums,bag of words,energy,0.2517965547963802
+artist fold 0,all test albums,bag of words,loudness,0.20268820254556785
+artist fold 0,all test albums,bag of words,speechiness,0.24791151660905753
+artist fold 0,all test albums,bag of words,acousticness,0.23015339626641262
+artist fold 0,all test albums,bag of words,instrumentalness,0.20343012704592933
+artist fold 0,all test albums,bag of words,liveness,0.07280882274131406
+artist fold 0,all test albums,bag of words,valence,0.20230787645387305
+artist fold 0,all test albums,bag of words,tempo,0.0652396603742228
+artist fold 0,unseen artists,bag of words,danceability,0.2296268324947257
+artist fold 0,unseen artists,bag of words,energy,0.2517965547963802
+artist fold 0,unseen artists,bag of words,loudness,0.20268820254556785
+artist fold 0,unseen artists,bag of words,speechiness,0.24791151660905753
+artist fold 0,unseen artists,bag of words,acousticness,0.23015339626641262
+artist fold 0,unseen artists,bag of words,instrumentalness,0.20343012704592933
+artist fold 0,unseen artists,bag of words,liveness,0.07280882274131406
+artist fold 0,unseen artists,bag of words,valence,0.20230787645387305
+artist fold 0,unseen artists,bag of words,tempo,0.0652396603742228
+artist fold 0,all test albums,graph embedding,danceability,0.23936753180925097
+artist fold 0,all test albums,graph embedding,energy,0.2571956736204919
+artist fold 0,all test albums,graph embedding,loudness,0.2050509093802908
+artist fold 0,all test albums,graph embedding,speechiness,0.2594068419980641
+artist fold 0,all test albums,graph embedding,acousticness,0.24412085191251764
+artist fold 0,all test albums,graph embedding,instrumentalness,0.20208007221154423
+artist fold 0,all test albums,graph embedding,liveness,0.0699651441941419
+artist fold 0,all test albums,graph embedding,valence,0.19756190577447053
+artist fold 0,all test albums,graph embedding,tempo,0.08273515718174251
+artist fold 0,unseen artists,graph embedding,danceability,0.23936753180925097
+artist fold 0,unseen artists,graph embedding,energy,0.2571956736204919
+artist fold 0,unseen artists,graph embedding,loudness,0.2050509093802908
+artist fold 0,unseen artists,graph embedding,speechiness,0.2594068419980641
+artist fold 0,unseen artists,graph embedding,acousticness,0.24412085191251764
+artist fold 0,unseen artists,graph embedding,instrumentalness,0.20208007221154423
+artist fold 0,unseen artists,graph embedding,liveness,0.0699651441941419
+artist fold 0,unseen artists,graph embedding,valence,0.19756190577447053
+artist fold 0,unseen artists,graph embedding,tempo,0.08273515718174251
+artist fold 0,all test albums,genre + graph embedding,danceability,0.24996106488905445
+artist fold 0,all test albums,genre + graph embedding,energy,0.25803003008777314
+artist fold 0,all test albums,genre + graph embedding,loudness,0.20413697847878554
+artist fold 0,all test albums,genre + graph embedding,speechiness,0.27378168196439345
+artist fold 0,all test albums,genre + graph embedding,acousticness,0.24959736144319067
+artist fold 0,all test albums,genre + graph embedding,instrumentalness,0.21021216355040528
+artist fold 0,all test albums,genre + graph embedding,liveness,0.0721414380965939
+artist fold 0,all test albums,genre + graph embedding,valence,0.2026070075891221
+artist fold 0,all test albums,genre + graph embedding,tempo,0.08582981995669181
+artist fold 0,unseen artists,genre + graph embedding,danceability,0.24996106488905445
+artist fold 0,unseen artists,genre + graph embedding,energy,0.25803003008777314
+artist fold 0,unseen artists,genre + graph embedding,loudness,0.20413697847878554
+artist fold 0,unseen artists,genre + graph embedding,speechiness,0.27378168196439345
+artist fold 0,unseen artists,genre + graph embedding,acousticness,0.24959736144319067
+artist fold 0,unseen artists,genre + graph embedding,instrumentalness,0.21021216355040528
+artist fold 0,unseen artists,genre + graph embedding,liveness,0.0721414380965939
+artist fold 0,unseen artists,genre + graph embedding,valence,0.2026070075891221
+artist fold 0,unseen artists,genre + graph embedding,tempo,0.08582981995669181
+artist fold 1,all test albums,genre tags,danceability,0.16276952191303995
+artist fold 1,all test albums,genre tags,energy,0.048185094739369605
+artist fold 1,all test albums,genre tags,loudness,0.05110364655623745
+artist fold 1,all test albums,genre tags,speechiness,0.19295189787250544
+artist fold 1,all test albums,genre tags,acousticness,0.05571700833323334
+artist fold 1,all test albums,genre tags,instrumentalness,0.11228843805151223
+artist fold 1,all test albums,genre tags,liveness,0.013338791390991811
+artist fold 1,all test albums,genre tags,valence,0.07569369716284113
+artist fold 1,all test albums,genre tags,tempo,0.022512554295818443
+artist fold 1,unseen artists,genre tags,danceability,0.16276952191303995
+artist fold 1,unseen artists,genre tags,energy,0.048185094739369605
+artist fold 1,unseen artists,genre tags,loudness,0.05110364655623745
+artist fold 1,unseen artists,genre tags,speechiness,0.19295189787250544
+artist fold 1,unseen artists,genre tags,acousticness,0.05571700833323334
+artist fold 1,unseen artists,genre tags,instrumentalness,0.11228843805151223
+artist fold 1,unseen artists,genre tags,liveness,0.013338791390991811
+artist fold 1,unseen artists,genre tags,valence,0.07569369716284113
+artist fold 1,unseen artists,genre tags,tempo,0.022512554295818443
+artist fold 1,all test albums,text-only graph,danceability,0.07881958240396147
+artist fold 1,all test albums,text-only graph,energy,0.12624588391770752
+artist fold 1,all test albums,text-only graph,loudness,0.13740237599847416
+artist fold 1,all test albums,text-only graph,speechiness,0.16805658949224034
+artist fold 1,all test albums,text-only graph,acousticness,0.10028263506617119
+artist fold 1,all test albums,text-only graph,instrumentalness,0.16365775803854565
+artist fold 1,all test albums,text-only graph,liveness,0.03032392906294179
+artist fold 1,all test albums,text-only graph,valence,0.13027211286411877
+artist fold 1,all test albums,text-only graph,tempo,0.025542178215121614
+artist fold 1,unseen artists,text-only graph,danceability,0.07881958240396147
+artist fold 1,unseen artists,text-only graph,energy,0.12624588391770752
+artist fold 1,unseen artists,text-only graph,loudness,0.13740237599847416
+artist fold 1,unseen artists,text-only graph,speechiness,0.16805658949224034
+artist fold 1,unseen artists,text-only graph,acousticness,0.10028263506617119
+artist fold 1,unseen artists,text-only graph,instrumentalness,0.16365775803854565
+artist fold 1,unseen artists,text-only graph,liveness,0.03032392906294179
+artist fold 1,unseen artists,text-only graph,valence,0.13027211286411877
+artist fold 1,unseen artists,text-only graph,tempo,0.025542178215121614
+artist fold 1,all test albums,z-profiles,danceability,0.2505074415776263
+artist fold 1,all test albums,z-profiles,energy,0.27327791719634487
+artist fold 1,all test albums,z-profiles,loudness,0.24618008333542052
+artist fold 1,all test albums,z-profiles,speechiness,0.2572705341386723
+artist fold 1,all test albums,z-profiles,acousticness,0.25295993127524485
+artist fold 1,all test albums,z-profiles,instrumentalness,0.20986097054197395
+artist fold 1,all test albums,z-profiles,liveness,-0.0555465009123004
+artist fold 1,all test albums,z-profiles,valence,0.2522618482918444
+artist fold 1,all test albums,z-profiles,tempo,0.03148340049996745
+artist fold 1,unseen artists,z-profiles,danceability,0.2505074415776263
+artist fold 1,unseen artists,z-profiles,energy,0.27327791719634487
+artist fold 1,unseen artists,z-profiles,loudness,0.24618008333542052
+artist fold 1,unseen artists,z-profiles,speechiness,0.2572705341386723
+artist fold 1,unseen artists,z-profiles,acousticness,0.25295993127524485
+artist fold 1,unseen artists,z-profiles,instrumentalness,0.20986097054197395
+artist fold 1,unseen artists,z-profiles,liveness,-0.0555465009123004
+artist fold 1,unseen artists,z-profiles,valence,0.2522618482918444
+artist fold 1,unseen artists,z-profiles,tempo,0.03148340049996745
+artist fold 1,all test albums,bag of words,danceability,0.2398987589244218
+artist fold 1,all test albums,bag of words,energy,0.2687222748167075
+artist fold 1,all test albums,bag of words,loudness,0.24529098043916753
+artist fold 1,all test albums,bag of words,speechiness,0.26431270481805913
+artist fold 1,all test albums,bag of words,acousticness,0.2425507868924789
+artist fold 1,all test albums,bag of words,instrumentalness,0.2277647902815768
+artist fold 1,all test albums,bag of words,liveness,0.049732346225295876
+artist fold 1,all test albums,bag of words,valence,0.2537828806547656
+artist fold 1,all test albums,bag of words,tempo,0.09480965920430917
+artist fold 1,unseen artists,bag of words,danceability,0.2398987589244218
+artist fold 1,unseen artists,bag of words,energy,0.2687222748167075
+artist fold 1,unseen artists,bag of words,loudness,0.24529098043916753
+artist fold 1,unseen artists,bag of words,speechiness,0.26431270481805913
+artist fold 1,unseen artists,bag of words,acousticness,0.2425507868924789
+artist fold 1,unseen artists,bag of words,instrumentalness,0.2277647902815768
+artist fold 1,unseen artists,bag of words,liveness,0.049732346225295876
+artist fold 1,unseen artists,bag of words,valence,0.2537828806547656
+artist fold 1,unseen artists,bag of words,tempo,0.09480965920430917
+artist fold 1,all test albums,graph embedding,danceability,0.2544604748245787
+artist fold 1,all test albums,graph embedding,energy,0.29630952805347466
+artist fold 1,all test albums,graph embedding,loudness,0.2705301947791172
+artist fold 1,all test albums,graph embedding,speechiness,0.269155624877326
+artist fold 1,all test albums,graph embedding,acousticness,0.266560203807388
+artist fold 1,all test albums,graph embedding,instrumentalness,0.226074755720731
+artist fold 1,all test albums,graph embedding,liveness,0.043169431823077864
+artist fold 1,all test albums,graph embedding,valence,0.2562648072403675
+artist fold 1,all test albums,graph embedding,tempo,0.1047536872445769
+artist fold 1,unseen artists,graph embedding,danceability,0.2544604748245787
+artist fold 1,unseen artists,graph embedding,energy,0.29630952805347466
+artist fold 1,unseen artists,graph embedding,loudness,0.2705301947791172
+artist fold 1,unseen artists,graph embedding,speechiness,0.269155624877326
+artist fold 1,unseen artists,graph embedding,acousticness,0.266560203807388
+artist fold 1,unseen artists,graph embedding,instrumentalness,0.226074755720731
+artist fold 1,unseen artists,graph embedding,liveness,0.043169431823077864
+artist fold 1,unseen artists,graph embedding,valence,0.2562648072403675
+artist fold 1,unseen artists,graph embedding,tempo,0.1047536872445769
+artist fold 1,all test albums,genre + graph embedding,danceability,0.26669685640442453
+artist fold 1,all test albums,genre + graph embedding,energy,0.29715565603423677
+artist fold 1,all test albums,genre + graph embedding,loudness,0.27079174467023004
+artist fold 1,all test albums,genre + graph embedding,speechiness,0.2861800463867158
+artist fold 1,all test albums,genre + graph embedding,acousticness,0.2702823285124134
+artist fold 1,all test albums,genre + graph embedding,instrumentalness,0.2325412847240953
+artist fold 1,all test albums,genre + graph embedding,liveness,0.04129919012742378
+artist fold 1,all test albums,genre + graph embedding,valence,0.2637169272080385
+artist fold 1,all test albums,genre + graph embedding,tempo,0.10503099034844288
+artist fold 1,unseen artists,genre + graph embedding,danceability,0.26669685640442453
+artist fold 1,unseen artists,genre + graph embedding,energy,0.29715565603423677
+artist fold 1,unseen artists,genre + graph embedding,loudness,0.27079174467023004
+artist fold 1,unseen artists,genre + graph embedding,speechiness,0.2861800463867158
+artist fold 1,unseen artists,genre + graph embedding,acousticness,0.2702823285124134
+artist fold 1,unseen artists,genre + graph embedding,instrumentalness,0.2325412847240953
+artist fold 1,unseen artists,genre + graph embedding,liveness,0.04129919012742378
+artist fold 1,unseen artists,genre + graph embedding,valence,0.2637169272080385
+artist fold 1,unseen artists,genre + graph embedding,tempo,0.10503099034844288
+artist fold 2,all test albums,genre tags,danceability,0.15145933658640187
+artist fold 2,all test albums,genre tags,energy,0.058121268641476376
+artist fold 2,all test albums,genre tags,loudness,0.05015670914813408
+artist fold 2,all test albums,genre tags,speechiness,0.21036516077727363
+artist fold 2,all test albums,genre tags,acousticness,0.07733701182495789
+artist fold 2,all test albums,genre tags,instrumentalness,0.12088227866329904
+artist fold 2,all test albums,genre tags,liveness,0.027923301328066086
+artist fold 2,all test albums,genre tags,valence,0.08023156935858766
+artist fold 2,all test albums,genre tags,tempo,0.012689850405505854
+artist fold 2,unseen artists,genre tags,danceability,0.15145933658640187
+artist fold 2,unseen artists,genre tags,energy,0.058121268641476376
+artist fold 2,unseen artists,genre tags,loudness,0.05015670914813408
+artist fold 2,unseen artists,genre tags,speechiness,0.21036516077727363
+artist fold 2,unseen artists,genre tags,acousticness,0.07733701182495789
+artist fold 2,unseen artists,genre tags,instrumentalness,0.12088227866329904
+artist fold 2,unseen artists,genre tags,liveness,0.027923301328066086
+artist fold 2,unseen artists,genre tags,valence,0.08023156935858766
+artist fold 2,unseen artists,genre tags,tempo,0.012689850405505854
+artist fold 2,all test albums,text-only graph,danceability,0.10188880142618573
+artist fold 2,all test albums,text-only graph,energy,0.12388173395683488
+artist fold 2,all test albums,text-only graph,loudness,0.11061942206791253
+artist fold 2,all test albums,text-only graph,speechiness,0.16448477574764897
+artist fold 2,all test albums,text-only graph,acousticness,0.11121928558663574
+artist fold 2,all test albums,text-only graph,instrumentalness,0.1486563745501751
+artist fold 2,all test albums,text-only graph,liveness,0.04854751545619118
+artist fold 2,all test albums,text-only graph,valence,0.11478992144063405
+artist fold 2,all test albums,text-only graph,tempo,0.0173769232896972
+artist fold 2,unseen artists,text-only graph,danceability,0.10188880142618573
+artist fold 2,unseen artists,text-only graph,energy,0.12388173395683488
+artist fold 2,unseen artists,text-only graph,loudness,0.11061942206791253
+artist fold 2,unseen artists,text-only graph,speechiness,0.16448477574764897
+artist fold 2,unseen artists,text-only graph,acousticness,0.11121928558663574
+artist fold 2,unseen artists,text-only graph,instrumentalness,0.1486563745501751
+artist fold 2,unseen artists,text-only graph,liveness,0.04854751545619118
+artist fold 2,unseen artists,text-only graph,valence,0.11478992144063405
+artist fold 2,unseen artists,text-only graph,tempo,0.0173769232896972
+artist fold 2,all test albums,z-profiles,danceability,0.28184022553459176
+artist fold 2,all test albums,z-profiles,energy,0.23692671785162867
+artist fold 2,all test albums,z-profiles,loudness,0.1841318009048214
+artist fold 2,all test albums,z-profiles,speechiness,0.3091330876886842
+artist fold 2,all test albums,z-profiles,acousticness,0.24311674999652977
+artist fold 2,all test albums,z-profiles,instrumentalness,0.187578506986964
+artist fold 2,all test albums,z-profiles,liveness,-0.021578075637100014
+artist fold 2,all test albums,z-profiles,valence,0.2512472974672737
+artist fold 2,all test albums,z-profiles,tempo,-0.06333990340878515
+artist fold 2,unseen artists,z-profiles,danceability,0.28184022553459176
+artist fold 2,unseen artists,z-profiles,energy,0.23692671785162867
+artist fold 2,unseen artists,z-profiles,loudness,0.1841318009048214
+artist fold 2,unseen artists,z-profiles,speechiness,0.3091330876886842
+artist fold 2,unseen artists,z-profiles,acousticness,0.24311674999652977
+artist fold 2,unseen artists,z-profiles,instrumentalness,0.187578506986964
+artist fold 2,unseen artists,z-profiles,liveness,-0.021578075637100014
+artist fold 2,unseen artists,z-profiles,valence,0.2512472974672737
+artist fold 2,unseen artists,z-profiles,tempo,-0.06333990340878515
+artist fold 2,all test albums,bag of words,danceability,0.2625203980853962
+artist fold 2,all test albums,bag of words,energy,0.24384961712791997
+artist fold 2,all test albums,bag of words,loudness,0.19525434600295943
+artist fold 2,all test albums,bag of words,speechiness,0.2899696979450219
+artist fold 2,all test albums,bag of words,acousticness,0.242632273493254
+artist fold 2,all test albums,bag of words,instrumentalness,0.20336298699232513
+artist fold 2,all test albums,bag of words,liveness,0.07401530669000789
+artist fold 2,all test albums,bag of words,valence,0.24052361370412445
+artist fold 2,all test albums,bag of words,tempo,0.04421050616348221
+artist fold 2,unseen artists,bag of words,danceability,0.2625203980853962
+artist fold 2,unseen artists,bag of words,energy,0.24384961712791997
+artist fold 2,unseen artists,bag of words,loudness,0.19525434600295943
+artist fold 2,unseen artists,bag of words,speechiness,0.2899696979450219
+artist fold 2,unseen artists,bag of words,acousticness,0.242632273493254
+artist fold 2,unseen artists,bag of words,instrumentalness,0.20336298699232513
+artist fold 2,unseen artists,bag of words,liveness,0.07401530669000789
+artist fold 2,unseen artists,bag of words,valence,0.24052361370412445
+artist fold 2,unseen artists,bag of words,tempo,0.04421050616348221
+artist fold 2,all test albums,graph embedding,danceability,0.2867803045425541
+artist fold 2,all test albums,graph embedding,energy,0.2558882908621056
+artist fold 2,all test albums,graph embedding,loudness,0.2053122386095182
+artist fold 2,all test albums,graph embedding,speechiness,0.31272639423727966
+artist fold 2,all test albums,graph embedding,acousticness,0.24698625019507192
+artist fold 2,all test albums,graph embedding,instrumentalness,0.21529657127667767
+artist fold 2,all test albums,graph embedding,liveness,0.08703767787192662
+artist fold 2,all test albums,graph embedding,valence,0.25777839089816523
+artist fold 2,all test albums,graph embedding,tempo,0.057965494281290164
+artist fold 2,unseen artists,graph embedding,danceability,0.2867803045425541
+artist fold 2,unseen artists,graph embedding,energy,0.2558882908621056
+artist fold 2,unseen artists,graph embedding,loudness,0.2053122386095182
+artist fold 2,unseen artists,graph embedding,speechiness,0.31272639423727966
+artist fold 2,unseen artists,graph embedding,acousticness,0.24698625019507192
+artist fold 2,unseen artists,graph embedding,instrumentalness,0.21529657127667767
+artist fold 2,unseen artists,graph embedding,liveness,0.08703767787192662
+artist fold 2,unseen artists,graph embedding,valence,0.25777839089816523
+artist fold 2,unseen artists,graph embedding,tempo,0.057965494281290164
+artist fold 2,all test albums,genre + graph embedding,danceability,0.29441922890406613
+artist fold 2,all test albums,genre + graph embedding,energy,0.26089350765570696
+artist fold 2,all test albums,genre + graph embedding,loudness,0.20759441872204998
+artist fold 2,all test albums,genre + graph embedding,speechiness,0.3259465514168327
+artist fold 2,all test albums,genre + graph embedding,acousticness,0.2556783790025976
+artist fold 2,all test albums,genre + graph embedding,instrumentalness,0.22665489555157936
+artist fold 2,all test albums,genre + graph embedding,liveness,0.0911802109363612
+artist fold 2,all test albums,genre + graph embedding,valence,0.2703393915124547
+artist fold 2,all test albums,genre + graph embedding,tempo,0.05786796958887874
+artist fold 2,unseen artists,genre + graph embedding,danceability,0.29441922890406613
+artist fold 2,unseen artists,genre + graph embedding,energy,0.26089350765570696
+artist fold 2,unseen artists,genre + graph embedding,loudness,0.20759441872204998
+artist fold 2,unseen artists,genre + graph embedding,speechiness,0.3259465514168327
+artist fold 2,unseen artists,genre + graph embedding,acousticness,0.2556783790025976
+artist fold 2,unseen artists,genre + graph embedding,instrumentalness,0.22665489555157936
+artist fold 2,unseen artists,genre + graph embedding,liveness,0.0911802109363612
+artist fold 2,unseen artists,genre + graph embedding,valence,0.2703393915124547
+artist fold 2,unseen artists,genre + graph embedding,tempo,0.05786796958887874
+artist fold 3,all test albums,genre tags,danceability,0.1553035463694371
+artist fold 3,all test albums,genre tags,energy,0.05664656250382627
+artist fold 3,all test albums,genre tags,loudness,0.05032144053046561
+artist fold 3,all test albums,genre tags,speechiness,0.2009398528922871
+artist fold 3,all test albums,genre tags,acousticness,0.05925799040441504
+artist fold 3,all test albums,genre tags,instrumentalness,0.09779478545520359
+artist fold 3,all test albums,genre tags,liveness,0.021035631023226142
+artist fold 3,all test albums,genre tags,valence,0.08333047441425945
+artist fold 3,all test albums,genre tags,tempo,0.02173459010480927
+artist fold 3,unseen artists,genre tags,danceability,0.1553035463694371
+artist fold 3,unseen artists,genre tags,energy,0.05664656250382627
+artist fold 3,unseen artists,genre tags,loudness,0.05032144053046561
+artist fold 3,unseen artists,genre tags,speechiness,0.2009398528922871
+artist fold 3,unseen artists,genre tags,acousticness,0.05925799040441504
+artist fold 3,unseen artists,genre tags,instrumentalness,0.09779478545520359
+artist fold 3,unseen artists,genre tags,liveness,0.021035631023226142
+artist fold 3,unseen artists,genre tags,valence,0.08333047441425945
+artist fold 3,unseen artists,genre tags,tempo,0.02173459010480927
+artist fold 3,all test albums,text-only graph,danceability,0.07075527320910391
+artist fold 3,all test albums,text-only graph,energy,0.08924002305971412
+artist fold 3,all test albums,text-only graph,loudness,0.09800655389067348
+artist fold 3,all test albums,text-only graph,speechiness,0.11862766078659093
+artist fold 3,all test albums,text-only graph,acousticness,0.06774424271160717
+artist fold 3,all test albums,text-only graph,instrumentalness,0.14956141405154255
+artist fold 3,all test albums,text-only graph,liveness,0.032477854986089905
+artist fold 3,all test albums,text-only graph,valence,0.11374590857264111
+artist fold 3,all test albums,text-only graph,tempo,0.018181645659431922
+artist fold 3,unseen artists,text-only graph,danceability,0.07075527320910391
+artist fold 3,unseen artists,text-only graph,energy,0.08924002305971412
+artist fold 3,unseen artists,text-only graph,loudness,0.09800655389067348
+artist fold 3,unseen artists,text-only graph,speechiness,0.11862766078659093
+artist fold 3,unseen artists,text-only graph,acousticness,0.06774424271160717
+artist fold 3,unseen artists,text-only graph,instrumentalness,0.14956141405154255
+artist fold 3,unseen artists,text-only graph,liveness,0.032477854986089905
+artist fold 3,unseen artists,text-only graph,valence,0.11374590857264111
+artist fold 3,unseen artists,text-only graph,tempo,0.018181645659431922
+artist fold 3,all test albums,z-profiles,danceability,0.2379909215732
+artist fold 3,all test albums,z-profiles,energy,0.22828097103597866
+artist fold 3,all test albums,z-profiles,loudness,0.19434957427609845
+artist fold 3,all test albums,z-profiles,speechiness,0.2916220488687865
+artist fold 3,all test albums,z-profiles,acousticness,0.20765085338186595
+artist fold 3,all test albums,z-profiles,instrumentalness,0.17116046723033074
+artist fold 3,all test albums,z-profiles,liveness,-0.025423015486006673
+artist fold 3,all test albums,z-profiles,valence,0.22863061940756157
+artist fold 3,all test albums,z-profiles,tempo,-0.014435272054773574
+artist fold 3,unseen artists,z-profiles,danceability,0.2379909215732
+artist fold 3,unseen artists,z-profiles,energy,0.22828097103597866
+artist fold 3,unseen artists,z-profiles,loudness,0.19434957427609845
+artist fold 3,unseen artists,z-profiles,speechiness,0.2916220488687865
+artist fold 3,unseen artists,z-profiles,acousticness,0.20765085338186595
+artist fold 3,unseen artists,z-profiles,instrumentalness,0.17116046723033074
+artist fold 3,unseen artists,z-profiles,liveness,-0.025423015486006673
+artist fold 3,unseen artists,z-profiles,valence,0.22863061940756157
+artist fold 3,unseen artists,z-profiles,tempo,-0.014435272054773574
+artist fold 3,all test albums,bag of words,danceability,0.24058086500855191
+artist fold 3,all test albums,bag of words,energy,0.23363057211749683
+artist fold 3,all test albums,bag of words,loudness,0.2081228822188007
+artist fold 3,all test albums,bag of words,speechiness,0.2696080294416948
+artist fold 3,all test albums,bag of words,acousticness,0.22180086132255583
+artist fold 3,all test albums,bag of words,instrumentalness,0.18579795058870385
+artist fold 3,all test albums,bag of words,liveness,0.0680467025925311
+artist fold 3,all test albums,bag of words,valence,0.21983547062569664
+artist fold 3,all test albums,bag of words,tempo,0.0682024539845899
+artist fold 3,unseen artists,bag of words,danceability,0.24058086500855191
+artist fold 3,unseen artists,bag of words,energy,0.23363057211749683
+artist fold 3,unseen artists,bag of words,loudness,0.2081228822188007
+artist fold 3,unseen artists,bag of words,speechiness,0.2696080294416948
+artist fold 3,unseen artists,bag of words,acousticness,0.22180086132255583
+artist fold 3,unseen artists,bag of words,instrumentalness,0.18579795058870385
+artist fold 3,unseen artists,bag of words,liveness,0.0680467025925311
+artist fold 3,unseen artists,bag of words,valence,0.21983547062569664
+artist fold 3,unseen artists,bag of words,tempo,0.0682024539845899
+artist fold 3,all test albums,graph embedding,danceability,0.24461212030372181
+artist fold 3,all test albums,graph embedding,energy,0.2490021438774468
+artist fold 3,all test albums,graph embedding,loudness,0.21924637561909255
+artist fold 3,all test albums,graph embedding,speechiness,0.29394777038251263
+artist fold 3,all test albums,graph embedding,acousticness,0.23684919146451755
+artist fold 3,all test albums,graph embedding,instrumentalness,0.19478726723567708
+artist fold 3,all test albums,graph embedding,liveness,0.07247179996635278
+artist fold 3,all test albums,graph embedding,valence,0.2236803564741786
+artist fold 3,all test albums,graph embedding,tempo,0.072926063266335
+artist fold 3,unseen artists,graph embedding,danceability,0.24461212030372181
+artist fold 3,unseen artists,graph embedding,energy,0.2490021438774468
+artist fold 3,unseen artists,graph embedding,loudness,0.21924637561909255
+artist fold 3,unseen artists,graph embedding,speechiness,0.29394777038251263
+artist fold 3,unseen artists,graph embedding,acousticness,0.23684919146451755
+artist fold 3,unseen artists,graph embedding,instrumentalness,0.19478726723567708
+artist fold 3,unseen artists,graph embedding,liveness,0.07247179996635278
+artist fold 3,unseen artists,graph embedding,valence,0.2236803564741786
+artist fold 3,unseen artists,graph embedding,tempo,0.072926063266335
+artist fold 3,all test albums,genre + graph embedding,danceability,0.25590841373189877
+artist fold 3,all test albums,genre + graph embedding,energy,0.25347206061282235
+artist fold 3,all test albums,genre + graph embedding,loudness,0.22239137419194954
+artist fold 3,all test albums,genre + graph embedding,speechiness,0.30998653550632405
+artist fold 3,all test albums,genre + graph embedding,acousticness,0.2377172277649755
+artist fold 3,all test albums,genre + graph embedding,instrumentalness,0.20449295107819432
+artist fold 3,all test albums,genre + graph embedding,liveness,0.06964574508011845
+artist fold 3,all test albums,genre + graph embedding,valence,0.23848132910555864
+artist fold 3,all test albums,genre + graph embedding,tempo,0.0761459909465666
+artist fold 3,unseen artists,genre + graph embedding,danceability,0.25590841373189877
+artist fold 3,unseen artists,genre + graph embedding,energy,0.25347206061282235
+artist fold 3,unseen artists,genre + graph embedding,loudness,0.22239137419194954
+artist fold 3,unseen artists,genre + graph embedding,speechiness,0.30998653550632405
+artist fold 3,unseen artists,genre + graph embedding,acousticness,0.2377172277649755
+artist fold 3,unseen artists,genre + graph embedding,instrumentalness,0.20449295107819432
+artist fold 3,unseen artists,genre + graph embedding,liveness,0.06964574508011845
+artist fold 3,unseen artists,genre + graph embedding,valence,0.23848132910555864
+artist fold 3,unseen artists,genre + graph embedding,tempo,0.0761459909465666
+artist fold 4,all test albums,genre tags,danceability,0.11816427752117176
+artist fold 4,all test albums,genre tags,energy,0.06299710299071415
+artist fold 4,all test albums,genre tags,loudness,0.05262123659568374
+artist fold 4,all test albums,genre tags,speechiness,0.1726468971484041
+artist fold 4,all test albums,genre tags,acousticness,0.05832498153753063
+artist fold 4,all test albums,genre tags,instrumentalness,0.11462143362753874
+artist fold 4,all test albums,genre tags,liveness,0.0296286113699904
+artist fold 4,all test albums,genre tags,valence,0.05808434553961228
+artist fold 4,all test albums,genre tags,tempo,0.03422462609241783
+artist fold 4,unseen artists,genre tags,danceability,0.11816427752117176
+artist fold 4,unseen artists,genre tags,energy,0.06299710299071415
+artist fold 4,unseen artists,genre tags,loudness,0.05262123659568374
+artist fold 4,unseen artists,genre tags,speechiness,0.1726468971484041
+artist fold 4,unseen artists,genre tags,acousticness,0.05832498153753063
+artist fold 4,unseen artists,genre tags,instrumentalness,0.11462143362753874
+artist fold 4,unseen artists,genre tags,liveness,0.0296286113699904
+artist fold 4,unseen artists,genre tags,valence,0.05808434553961228
+artist fold 4,unseen artists,genre tags,tempo,0.03422462609241783
+artist fold 4,all test albums,text-only graph,danceability,0.09572189797822483
+artist fold 4,all test albums,text-only graph,energy,0.1055399986606701
+artist fold 4,all test albums,text-only graph,loudness,0.10027865548208259
+artist fold 4,all test albums,text-only graph,speechiness,0.08705359632911447
+artist fold 4,all test albums,text-only graph,acousticness,0.08747872657578093
+artist fold 4,all test albums,text-only graph,instrumentalness,0.12891994988331779
+artist fold 4,all test albums,text-only graph,liveness,0.030400408221730735
+artist fold 4,all test albums,text-only graph,valence,0.10931486741511298
+artist fold 4,all test albums,text-only graph,tempo,0.031082627453867584
+artist fold 4,unseen artists,text-only graph,danceability,0.09572189797822483
+artist fold 4,unseen artists,text-only graph,energy,0.1055399986606701
+artist fold 4,unseen artists,text-only graph,loudness,0.10027865548208259
+artist fold 4,unseen artists,text-only graph,speechiness,0.08705359632911447
+artist fold 4,unseen artists,text-only graph,acousticness,0.08747872657578093
+artist fold 4,unseen artists,text-only graph,instrumentalness,0.12891994988331779
+artist fold 4,unseen artists,text-only graph,liveness,0.030400408221730735
+artist fold 4,unseen artists,text-only graph,valence,0.10931486741511298
+artist fold 4,unseen artists,text-only graph,tempo,0.031082627453867584
+artist fold 4,all test albums,z-profiles,danceability,0.24678037326185442
+artist fold 4,all test albums,z-profiles,energy,0.24946905380475026
+artist fold 4,all test albums,z-profiles,loudness,0.20846898835108885
+artist fold 4,all test albums,z-profiles,speechiness,0.28336056689851763
+artist fold 4,all test albums,z-profiles,acousticness,0.2482868097026596
+artist fold 4,all test albums,z-profiles,instrumentalness,0.18943407449854965
+artist fold 4,all test albums,z-profiles,liveness,-0.0005274879435159807
+artist fold 4,all test albums,z-profiles,valence,0.18980232366233674
+artist fold 4,all test albums,z-profiles,tempo,0.018669064066235364
+artist fold 4,unseen artists,z-profiles,danceability,0.24678037326185442
+artist fold 4,unseen artists,z-profiles,energy,0.24946905380475026
+artist fold 4,unseen artists,z-profiles,loudness,0.20846898835108885
+artist fold 4,unseen artists,z-profiles,speechiness,0.28336056689851763
+artist fold 4,unseen artists,z-profiles,acousticness,0.2482868097026596
+artist fold 4,unseen artists,z-profiles,instrumentalness,0.18943407449854965
+artist fold 4,unseen artists,z-profiles,liveness,-0.0005274879435159807
+artist fold 4,unseen artists,z-profiles,valence,0.18980232366233674
+artist fold 4,unseen artists,z-profiles,tempo,0.018669064066235364
+artist fold 4,all test albums,bag of words,danceability,0.2358404890127076
+artist fold 4,all test albums,bag of words,energy,0.26224428735476457
+artist fold 4,all test albums,bag of words,loudness,0.22071219060536296
+artist fold 4,all test albums,bag of words,speechiness,0.26682872627571086
+artist fold 4,all test albums,bag of words,acousticness,0.24180335371371464
+artist fold 4,all test albums,bag of words,instrumentalness,0.20274190728371488
+artist fold 4,all test albums,bag of words,liveness,0.079676963595532
+artist fold 4,all test albums,bag of words,valence,0.22119961587105075
+artist fold 4,all test albums,bag of words,tempo,0.08640331504488241
+artist fold 4,unseen artists,bag of words,danceability,0.2358404890127076
+artist fold 4,unseen artists,bag of words,energy,0.26224428735476457
+artist fold 4,unseen artists,bag of words,loudness,0.22071219060536296
+artist fold 4,unseen artists,bag of words,speechiness,0.26682872627571086
+artist fold 4,unseen artists,bag of words,acousticness,0.24180335371371464
+artist fold 4,unseen artists,bag of words,instrumentalness,0.20274190728371488
+artist fold 4,unseen artists,bag of words,liveness,0.079676963595532
+artist fold 4,unseen artists,bag of words,valence,0.22119961587105075
+artist fold 4,unseen artists,bag of words,tempo,0.08640331504488241
+artist fold 4,all test albums,graph embedding,danceability,0.25167522756160854
+artist fold 4,all test albums,graph embedding,energy,0.2848576252239349
+artist fold 4,all test albums,graph embedding,loudness,0.2288477126269718
+artist fold 4,all test albums,graph embedding,speechiness,0.2925277816680566
+artist fold 4,all test albums,graph embedding,acousticness,0.2567186032502322
+artist fold 4,all test albums,graph embedding,instrumentalness,0.2016947330261354
+artist fold 4,all test albums,graph embedding,liveness,0.08163963154664644
+artist fold 4,all test albums,graph embedding,valence,0.2030073992115482
+artist fold 4,all test albums,graph embedding,tempo,0.10613809902145288
+artist fold 4,unseen artists,graph embedding,danceability,0.25167522756160854
+artist fold 4,unseen artists,graph embedding,energy,0.2848576252239349
+artist fold 4,unseen artists,graph embedding,loudness,0.2288477126269718
+artist fold 4,unseen artists,graph embedding,speechiness,0.2925277816680566
+artist fold 4,unseen artists,graph embedding,acousticness,0.2567186032502322
+artist fold 4,unseen artists,graph embedding,instrumentalness,0.2016947330261354
+artist fold 4,unseen artists,graph embedding,liveness,0.08163963154664644
+artist fold 4,unseen artists,graph embedding,valence,0.2030073992115482
+artist fold 4,unseen artists,graph embedding,tempo,0.10613809902145288
+artist fold 4,all test albums,genre + graph embedding,danceability,0.2602994275021854
+artist fold 4,all test albums,genre + graph embedding,energy,0.2840871367360691
+artist fold 4,all test albums,genre + graph embedding,loudness,0.22783250661759902
+artist fold 4,all test albums,genre + graph embedding,speechiness,0.3081185686875846
+artist fold 4,all test albums,genre + graph embedding,acousticness,0.25680834723479196
+artist fold 4,all test albums,genre + graph embedding,instrumentalness,0.20805953587539594
+artist fold 4,all test albums,genre + graph embedding,liveness,0.08282229298942656
+artist fold 4,all test albums,genre + graph embedding,valence,0.20716834160153963
+artist fold 4,all test albums,genre + graph embedding,tempo,0.11281304077522936
+artist fold 4,unseen artists,genre + graph embedding,danceability,0.2602994275021854
+artist fold 4,unseen artists,genre + graph embedding,energy,0.2840871367360691
+artist fold 4,unseen artists,genre + graph embedding,loudness,0.22783250661759902
+artist fold 4,unseen artists,genre + graph embedding,speechiness,0.3081185686875846
+artist fold 4,unseen artists,genre + graph embedding,acousticness,0.25680834723479196
+artist fold 4,unseen artists,genre + graph embedding,instrumentalness,0.20805953587539594
+artist fold 4,unseen artists,genre + graph embedding,liveness,0.08282229298942656
+artist fold 4,unseen artists,genre + graph embedding,valence,0.20716834160153963
+artist fold 4,unseen artists,genre + graph embedding,tempo,0.11281304077522936

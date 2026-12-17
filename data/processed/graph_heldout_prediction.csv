@@ -1,0 +1,271 @@
+fold,model,feature,r2
+0,genre tags,danceability,0.13261615698861196
+0,genre tags,energy,0.052763223653688685
+0,genre tags,loudness,0.03616839184667775
+0,genre tags,speechiness,0.17559349226395515
+0,genre tags,acousticness,0.07376047110803918
+0,genre tags,instrumentalness,0.09968942854640184
+0,genre tags,liveness,0.018840536125598106
+0,genre tags,valence,0.050993856969939744
+0,genre tags,tempo,0.016728942754281162
+0,text-only graph,danceability,0.08407937231679652
+0,text-only graph,energy,0.09539992789222052
+0,text-only graph,loudness,0.11680847198225952
+0,text-only graph,speechiness,0.09742563091497736
+0,text-only graph,acousticness,0.08527726017509485
+0,text-only graph,instrumentalness,0.1476621446100408
+0,text-only graph,liveness,0.03559713220780325
+0,text-only graph,valence,0.12267484739051826
+0,text-only graph,tempo,0.024288321503186605
+0,z-profiles,danceability,0.23902800262013735
+0,z-profiles,energy,0.2409367574025958
+0,z-profiles,loudness,0.18671432050601677
+0,z-profiles,speechiness,0.25216697248533426
+0,z-profiles,acousticness,0.22153888239449382
+0,z-profiles,instrumentalness,0.1894073917912421
+0,z-profiles,liveness,-0.02388774680974315
+0,z-profiles,valence,0.19076203228484
+0,z-profiles,tempo,0.006347488198842566
+0,bag of words,danceability,0.22989767714548415
+0,bag of words,energy,0.25210733100827487
+0,bag of words,loudness,0.20436137349960104
+0,bag of words,speechiness,0.24860473121519955
+0,bag of words,acousticness,0.22987494582517765
+0,bag of words,instrumentalness,0.20359097747410138
+0,bag of words,liveness,0.07279705625184607
+0,bag of words,valence,0.20214890599471913
+0,bag of words,tempo,0.06542725943002348
+0,graph embedding,danceability,0.2397385821422997
+0,graph embedding,energy,0.2579081415491967
+0,graph embedding,loudness,0.20502871731267025
+0,graph embedding,speechiness,0.26164790031410345
+0,graph embedding,acousticness,0.2453192974012255
+0,graph embedding,instrumentalness,0.20319637941105184
+0,graph embedding,liveness,0.06642740324435825
+0,graph embedding,valence,0.20149743927214225
+0,graph embedding,tempo,0.08288769545892838
+0,genre + graph embedding,danceability,0.2503639615037666
+0,genre + graph embedding,energy,0.2590008623371127
+0,genre + graph embedding,loudness,0.20365535802932444
+0,genre + graph embedding,speechiness,0.27636578882443696
+0,genre + graph embedding,acousticness,0.250100486619539
+0,genre + graph embedding,instrumentalness,0.21234554657704352
+0,genre + graph embedding,liveness,0.06869540995470425
+0,genre + graph embedding,valence,0.20520802806696503
+0,genre + graph embedding,tempo,0.0863812131038153
+1,genre tags,danceability,0.1628715702578356
+1,genre tags,energy,0.048113978997726625
+1,genre tags,loudness,0.05087286340459807
+1,genre tags,speechiness,0.19190162920274512
+1,genre tags,acousticness,0.05586945738784688
+1,genre tags,instrumentalness,0.11207367506224186
+1,genre tags,liveness,0.013427463245329618
+1,genre tags,valence,0.07540599497061318
+1,genre tags,tempo,0.02241281659618033
+1,text-only graph,danceability,0.09493035824672469
+1,text-only graph,energy,0.12028878669064336
+1,text-only graph,loudness,0.14115652161540693
+1,text-only graph,speechiness,0.10529378267349832
+1,text-only graph,acousticness,0.08995389617424332
+1,text-only graph,instrumentalness,0.16405420098036494
+1,text-only graph,liveness,0.03084107657914137
+1,text-only graph,valence,0.13994750232042874
+1,text-only graph,tempo,0.03470052869711149
+1,z-profiles,danceability,0.24998093828298007
+1,z-profiles,energy,0.27237480064463016
+1,z-profiles,loudness,0.24557199793805995
+1,z-profiles,speechiness,0.25645399965044124
+1,z-profiles,acousticness,0.25311223062801425
+1,z-profiles,instrumentalness,0.20810697899273256
+1,z-profiles,liveness,-0.05506777816337838
+1,z-profiles,valence,0.2520803761449538
+1,z-profiles,tempo,0.031276971226008365
+1,bag of words,danceability,0.23944759844282915
+1,bag of words,energy,0.26800925183381463
+1,bag of words,loudness,0.24485355944695641
+1,bag of words,speechiness,0.26344510546696365
+1,bag of words,acousticness,0.24258302451191038
+1,bag of words,instrumentalness,0.22610569530023616
+1,bag of words,liveness,0.0500500947559418
+1,bag of words,valence,0.25360443646098796
+1,bag of words,tempo,0.09473266986063666
+1,graph embedding,danceability,0.2548151733896872
+1,graph embedding,energy,0.29683460403680684
+1,graph embedding,loudness,0.2706240693573372
+1,graph embedding,speechiness,0.27317087798341455
+1,graph embedding,acousticness,0.26601036022800806
+1,graph embedding,instrumentalness,0.22631482971441963
+1,graph embedding,liveness,0.046309786008573606
+1,graph embedding,valence,0.26183579630462706
+1,graph embedding,tempo,0.10408667641879832
+1,genre + graph embedding,danceability,0.2670998944636046
+1,genre + graph embedding,energy,0.2977534947907845
+1,genre + graph embedding,loudness,0.270891425585536
+1,genre + graph embedding,speechiness,0.29033741355371456
+1,genre + graph embedding,acousticness,0.2697009684885949
+1,genre + graph embedding,instrumentalness,0.23275157220435638
+1,genre + graph embedding,liveness,0.04413137084801233
+1,genre + graph embedding,valence,0.2693927454281776
+1,genre + graph embedding,tempo,0.10426787417966965
+2,genre tags,danceability,0.15130961925231412
+2,genre tags,energy,0.05804172689874598
+2,genre tags,loudness,0.050055601144020634
+2,genre tags,speechiness,0.21088218267149572
+2,genre tags,acousticness,0.07733999274588355
+2,genre tags,instrumentalness,0.12093197158807367
+2,genre tags,liveness,0.028001363989527572
+2,genre tags,valence,0.0800217688662026
+2,genre tags,tempo,0.01269655695723726
+2,text-only graph,danceability,0.09261684617173105
+2,text-only graph,energy,0.12019746795648545
+2,text-only graph,loudness,0.1153155880245681
+2,text-only graph,speechiness,0.12549301722726147
+2,text-only graph,acousticness,0.10889979173288455
+2,text-only graph,instrumentalness,0.14710163032841195
+2,text-only graph,liveness,0.04498152840196812
+2,text-only graph,valence,0.12152173492758211
+2,text-only graph,tempo,0.01933746624755761
+2,z-profiles,danceability,0.28183037782858433
+2,z-profiles,energy,0.23729529803698401
+2,z-profiles,loudness,0.18325676321760087
+2,z-profiles,speechiness,0.30935174147413835
+2,z-profiles,acousticness,0.24405433175864277
+2,z-profiles,instrumentalness,0.18814487345073505
+2,z-profiles,liveness,-0.021381457237324097
+2,z-profiles,valence,0.25008213688881287
+2,z-profiles,tempo,-0.06371499024747074
+2,bag of words,danceability,0.2624366594895793
+2,bag of words,energy,0.24422520150675975
+2,bag of words,loudness,0.1946590098541463
+2,bag of words,speechiness,0.29022592971806493
+2,bag of words,acousticness,0.24336313348676653
+2,bag of words,instrumentalness,0.20385855576333523
+2,bag of words,liveness,0.07423730018160002
+2,bag of words,valence,0.23964014231768438
+2,bag of words,tempo,0.04419829426709698
+2,graph embedding,danceability,0.28638456933825274
+2,graph embedding,energy,0.256999051387224
+2,graph embedding,loudness,0.20614029837019043
+2,graph embedding,speechiness,0.3136748874614669
+2,graph embedding,acousticness,0.2506104794002313
+2,graph embedding,instrumentalness,0.21547310438050482
+2,graph embedding,liveness,0.08806157094098366
+2,graph embedding,valence,0.2592868474400991
+2,graph embedding,tempo,0.05952911329249688
+2,genre + graph embedding,danceability,0.29404978113002356
+2,genre + graph embedding,energy,0.2621079950138814
+2,genre + graph embedding,loudness,0.20833623892524966
+2,genre + graph embedding,speechiness,0.32703757010460666
+2,genre + graph embedding,acousticness,0.25873050407269427
+2,genre + graph embedding,instrumentalness,0.22681175136832132
+2,genre + graph embedding,liveness,0.09184577012574002
+2,genre + graph embedding,valence,0.27195304487501804
+2,genre + graph embedding,tempo,0.059949845816640424
+3,genre tags,danceability,0.15529976572266468
+3,genre tags,energy,0.05671104341521904
+3,genre tags,loudness,0.05039283102737846
+3,genre tags,speechiness,0.20045702406974653
+3,genre tags,acousticness,0.05937119827223314
+3,genre tags,instrumentalness,0.09777419957190525
+3,genre tags,liveness,0.02089804160027542
+3,genre tags,valence,0.08352639437409404
+3,genre tags,tempo,0.021730696859780574
+3,text-only graph,danceability,0.09215281651246032
+3,text-only graph,energy,0.08502281892308095
+3,text-only graph,loudness,0.10118035710866669
+3,text-only graph,speechiness,0.11502938265407336
+3,text-only graph,acousticness,0.06821777660740813
+3,text-only graph,instrumentalness,0.13853771774432866
+3,text-only graph,liveness,0.03733745044727599
+3,text-only graph,valence,0.11011724351907881
+3,text-only graph,tempo,0.02088945527993802
+3,z-profiles,danceability,0.23790795118711283
+3,z-profiles,energy,0.22850396022639663
+3,z-profiles,loudness,0.19445223414149382
+3,z-profiles,speechiness,0.2913048619034795
+3,z-profiles,acousticness,0.20797616871927682
+3,z-profiles,instrumentalness,0.1710624461634026
+3,z-profiles,liveness,-0.025728663043343092
+3,z-profiles,valence,0.22987532318670056
+3,z-profiles,tempo,-0.014333026662839643
+3,bag of words,danceability,0.24050229597080808
+3,bag of words,energy,0.23390685241266296
+3,bag of words,loudness,0.20825085764850515
+3,bag of words,speechiness,0.26934245218948694
+3,bag of words,acousticness,0.22214639804867786
+3,bag of words,instrumentalness,0.1857809976707172
+3,bag of words,liveness,0.06782360710038171
+3,bag of words,valence,0.22088708129264467
+3,bag of words,tempo,0.06820997862692613
+3,graph embedding,danceability,0.24592491469279398
+3,graph embedding,energy,0.24952816962148228
+3,graph embedding,loudness,0.21939727285454558
+3,graph embedding,speechiness,0.29291503405997554
+3,graph embedding,acousticness,0.2381342985704038
+3,graph embedding,instrumentalness,0.1957057379284436
+3,graph embedding,liveness,0.06956235730013027
+3,graph embedding,valence,0.22695057199778423
+3,graph embedding,tempo,0.07231654355129713
+3,genre + graph embedding,danceability,0.25664348372348034
+3,genre + graph embedding,energy,0.25416739686571455
+3,genre + graph embedding,loudness,0.22237775459209008
+3,genre + graph embedding,speechiness,0.30871934899617803
+3,genre + graph embedding,acousticness,0.23924723602549547
+3,genre + graph embedding,instrumentalness,0.2052081445474374
+3,genre + graph embedding,liveness,0.06693916829310709
+3,genre + graph embedding,valence,0.23999019576277214
+3,genre + graph embedding,tempo,0.07592348801542992
+4,genre tags,danceability,0.11856923590972157
+4,genre tags,energy,0.0629280846703657
+4,genre tags,loudness,0.05245477011180277
+4,genre tags,speechiness,0.17275945487602473
+4,genre tags,acousticness,0.05819487678278601
+4,genre tags,instrumentalness,0.11485068237873486
+4,genre tags,liveness,0.029507029744632707
+4,genre tags,valence,0.05809630019492784
+4,genre tags,tempo,0.03433460630154306
+4,text-only graph,danceability,0.11229628052785634
+4,text-only graph,energy,0.1313742556276728
+4,text-only graph,loudness,0.11882621890562217
+4,text-only graph,speechiness,0.13944827177442087
+4,text-only graph,acousticness,0.10611889764308668
+4,text-only graph,instrumentalness,0.12448017354836749
+4,text-only graph,liveness,0.039212544366063806
+4,text-only graph,valence,0.10054855214758307
+4,text-only graph,tempo,0.03396232909059582
+4,z-profiles,danceability,0.24748546308433683
+4,z-profiles,energy,0.24965088149078551
+4,z-profiles,loudness,0.20813803719357193
+4,z-profiles,speechiness,0.28346664648081155
+4,z-profiles,acousticness,0.24794122686538622
+4,z-profiles,instrumentalness,0.190321312271431
+4,z-profiles,liveness,-0.0009642040157256115
+4,z-profiles,valence,0.189725954704842
+4,z-profiles,tempo,0.018714206770628405
+4,bag of words,danceability,0.23650835311985818
+4,bag of words,energy,0.2623603693643297
+4,bag of words,loudness,0.22039105609448228
+4,bag of words,speechiness,0.2669992053608603
+4,bag of words,acousticness,0.2414847425762866
+4,bag of words,instrumentalness,0.20355145502528538
+4,bag of words,liveness,0.0794836673076822
+4,bag of words,valence,0.22134294170954194
+4,bag of words,tempo,0.08660105759259407
+4,graph embedding,danceability,0.25122104038460413
+4,graph embedding,energy,0.2853554124648029
+4,graph embedding,loudness,0.22828870853020244
+4,graph embedding,speechiness,0.2929104620611067
+4,graph embedding,acousticness,0.2546571111579714
+4,graph embedding,instrumentalness,0.20208607674304768
+4,graph embedding,liveness,0.08314589759459112
+4,graph embedding,valence,0.20570046401008435
+4,graph embedding,tempo,0.1049569874090529
+4,genre + graph embedding,danceability,0.2597038905498803
+4,genre + graph embedding,energy,0.28447279050918295
+4,genre + graph embedding,loudness,0.22740037171375005
+4,genre + graph embedding,speechiness,0.30907032551415403
+4,genre + graph embedding,acousticness,0.2552417368375851
+4,genre + graph embedding,instrumentalness,0.20831870963565302
+4,genre + graph embedding,liveness,0.084492459490626
+4,genre + graph embedding,valence,0.20978151962683522
+4,genre + graph embedding,tempo,0.1116980711212332

@@ -1,0 +1,6 @@
+split,n_train,n_test,n_test_unseen_artists,graph_dim
+artist fold 0,10646,2683,2683,11
+artist fold 1,10742,2587,2587,12
+artist fold 2,10629,2700,2700,12
+artist fold 3,10697,2632,2632,12
+artist fold 4,10602,2727,2727,12

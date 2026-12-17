@@ -1,0 +1,9 @@
+embedding,benchmark,spearman,pairs covered,pairs
+Qwen3 (bare word),SimLex-999,0.4494279138884484,999,999
+Qwen3 (bare word),WordSim-353,0.6161238913251389,353,353
+Qwen3 (template),SimLex-999,0.595990803651307,999,999
+Qwen3 (template),WordSim-353,0.7276255142143604,353,353
+Qwen3 (instruction),SimLex-999,0.6712392941302548,999,999
+Qwen3 (instruction),WordSim-353,0.655649992791828,353,353
+GloVe 6B-300d,SimLex-999,0.40118046151294756,945,999
+GloVe 6B-300d,WordSim-353,0.6195509354602391,350,353
