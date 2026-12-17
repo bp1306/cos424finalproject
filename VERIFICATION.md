@@ -13,7 +13,7 @@ Everything was re-run from the raw data on a fresh machine (Python 3.13, pandas 
 | `appendix/analysis.ipynb` (the Milestone 2 notebook) | re-executed from raw data, every code cell's output compared with the committed output | **28 / 28 cells identical** | `verification/analysis.md` |
 | `appendix/analysis_genre_embedding.ipynb` | same | **22 / 22 identical** | `verification/analysis_genre_embedding.md` |
 | `appendix/analysis_graph_embedding.ipynb` | same; its held-out prediction was recomputed from scratch (25 min) | **18 / 18 identical** | `verification/analysis_graph_embedding.md` |
-| Contrastive encoder, original run (Noor; now Section 6.1 of the main notebook) | the original notebook was re-executed (30 / 30 cells identical) before it was folded into the main text; `contrastive.train_original` reproduces its training losses, retrieval scores and word vectors exactly | **identical** | Section 6.1 output |
+| appendix/analysis_contrastive_encoder.ipynb (original contrastive encoder; now Section 6.1) | the original notebook was re-executed (30 / 30 cells identical) before it was folded into the main text; `contrastive.train_original` reproduces its training losses, retrieval scores and word vectors exactly | **identical** | Section 6.1 output |
 | `appendix/knn_analysis.ipynb` | same | **6 / 6 identical** | `verification/knn_analysis.md` |
 | Core pipeline | recomputed with separate, plain code (sqlite3, pandas, scipy), compared with `pfspot` | **15 / 16 pass, 1 documented warning** (Section 4) | `verification/sanity_checks.md` |
 | Cached results (`data/processed/`) | deleted and recomputed by their scripts | identical to the previous run where one existed (held-out R², ridge vs lasso, robustness) | — |
