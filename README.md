@@ -53,6 +53,7 @@ docs/planning/           planning notes from the project (not needed to run anyt
 | `analysis_genre_embedding.ipynb` | within-genre profiles and genre-heterogeneity tests |
 | `analysis_graph_embedding.ipynb` | the graph embedding in depth: toy example, validation, word → album retrieval |
 | `knn_analysis.ipynb` | which word neighbourhoods survive genre adjustment |
+| `analysis_contrastive_encoder.ipynb` | contrastive text–audio feature alignment and album retrieval |
 
 ## Data
 
