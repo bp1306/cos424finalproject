@@ -39,3 +39,21 @@ def test_agreement_with_encoder_matrix_properties():
 def test_encoder_nearest_words_excludes_itself_and_ranks_by_cosine():
     V = pd.DataFrame([[1, 0], [0.9, 0.1], [0, 1], [-1, 0]], index=["a", "b", "c", "d"], dtype=float)
     assert ce.nearest_words(V, "a", 2) == ["b", "c"]
+
+
+def test_description_vs_correlation_with_stub_encoder():
+    from pfspot import feature_text as ft
+
+    class Stub:                                    # deterministic stand-in for the sentence encoder
+        def encode(self, texts, normalize_embeddings=True):
+            v = np.array([[len(t), t.count("a") + 1.0, 1.0] for t in texts])
+            return v / np.linalg.norm(v, axis=1, keepdims=True)
+
+    rng = np.random.default_rng(0)
+    feats = ["a1", "b2", "c3", "d4"]
+    df = pd.DataFrame(rng.normal(size=(50, 4)), columns=feats)
+    desc = {"set": {"a1": "aaa", "b2": "ab", "c3": "bbbbbb", "d4": "a"}}
+    pairs, summ = ft.description_vs_correlation(df, feats, desc, model=Stub())
+    assert len(pairs) == 6 and set(summ["compared with"]) == {"signed r", "|r|"}
+    assert np.isclose(pairs.loc[pairs.pair == "a1 – b2", "pearson_r"].iloc[0], df.a1.corr(df.b2))
+    assert pairs.cosine.between(-1, 1).all()

@@ -12,7 +12,7 @@ nbclient==0.11.0
 nbformat==5.11.1
 ipykernel==7.4.0
 pytest==9.1.1
-# Only for scripts/run_contrastive.py, scripts/run_language.py and Section 6.1 of the notebook (torch).
+# torch and sentence-transformers: Sections 2.5 and 6.1 of the main notebook, scripts/run_contrastive.py, scripts/run_language.py.
 # For a CPU-only install: pip install torch --index-url https://download.pytorch.org/whl/cpu
 torch==2.15.0
 sentence-transformers==6.3.0

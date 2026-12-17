@@ -13,12 +13,12 @@ Everything was re-run from the raw data on a fresh machine (Python 3.13, pandas 
 | `appendix/analysis.ipynb` (the Milestone 2 notebook) | re-executed from raw data, every code cell's output compared with the committed output | **28 / 28 cells identical** | `verification/analysis.md` |
 | `appendix/analysis_genre_embedding.ipynb` | same | **22 / 22 identical** | `verification/analysis_genre_embedding.md` |
 | `appendix/analysis_graph_embedding.ipynb` | same; its held-out prediction was recomputed from scratch (25 min) | **18 / 18 identical** | `verification/analysis_graph_embedding.md` |
-| `appendix/analysis_contrastive_encoder.ipynb` (original contrastive encoder; now Section 6.1) | the original notebook was re-executed (30 / 30 cells identical) before it was folded into the main text; `contrastive.train_original` reproduces its training losses, retrieval scores and word vectors exactly | **identical** | Section 6.1 output |
+| `appendix/analysis_contrastive_encoder.ipynb` (original contrastive encoder; reproduced and extended in Section 6) | re-executed from `appendix/`, every code cell compared with the committed output; separately, `contrastive.train_original` reproduces its training losses, retrieval scores and word vectors exactly in Section 6.1 | **30 / 30 identical** | `verification/analysis_contrastive_encoder.md` |
 | `appendix/knn_analysis.ipynb` | same | **6 / 6 identical** | `verification/knn_analysis.md` |
 | Core pipeline | recomputed with separate, plain code (sqlite3, pandas, scipy), compared with `pfspot` | **15 / 16 pass, 1 documented warning** (Section 4) | `verification/sanity_checks.md` |
 | Cached results (`data/processed/`) | deleted and recomputed by their scripts | identical to the previous run where one existed (held-out R², ridge vs lasso, robustness) | — |
-| `final_analysis.ipynb` (main notebook) | executed top to bottom in a **fresh clone of the repository** with only the two raw data files added, and every code cell's output compared with the committed notebook | **21 / 21 code cells identical**, no errors or warnings | — |
-| Unit tests | `python -m pytest tests` | **24 / 24 pass** | — |
+| `final_analysis.ipynb` (main notebook) | executed top to bottom in a **fresh clone of the repository** with only the two raw data files added, and every code cell's output compared with the committed notebook | **22 / 22 code cells identical**, no errors or warnings | — |
+| Unit tests | `python -m pytest tests` | **25 / 25 pass** | — |
 | Spotify data file | MD5 compared with the checksum Zenodo publishes | match (`ef1de609…a0d`) | — |
 
 "Identical" means the printed text and tables are character-for-character the same after removing local file paths. Figures are checked by count only, because their bytes change with library versions. Look at them by eye.
@@ -61,7 +61,7 @@ python scripts/sanity_checks.py
 python scripts/verify_notebook.py appendix/analysis.ipynb --keep
 ```
 
-The committed notebook is never modified. The report in `verification/<name>.md` lists every code cell as identical, differs (showing both versions) or error. Run times: `analysis` 30 s, `analysis_genre_embedding` 20 s, `knn_analysis` 15 s, `analysis_graph_embedding` 25 min.
+The committed notebook is never modified. The report in `verification/<name>.md` lists every code cell as identical, differs (showing both versions) or error. Run times: `analysis` 30 s, `analysis_genre_embedding` 20 s, `knn_analysis` 15 s, `analysis_contrastive_encoder` 9 min, `analysis_graph_embedding` 25 min.
 
 ### 2.4 Recompute the cached results from scratch
 
@@ -168,7 +168,7 @@ jupyter nbconvert --to notebook --execute --inplace final_analysis.ipynb
 
 - **Fixed a broken merge.** The newer modules (`graph`, `genre`, `robustness`, `regularized`, `report`, `language`, `viz_genre`) and scripts had been committed to the repo root instead of `src/pfspot/` and `scripts/`, so `final_analysis.ipynb` could not import them. `viz.py` at the root (the newer version) replaced the older copy in `src/`.
 - **Restored lost tests:** `test_graph.py`, `test_robustness.py`, and `test_genre.py` (moved from `src/pfspot/`).
-- **Folded Noor's contrastive-encoder notebook into the main text** (Section 6): the original run is reproduced exactly by `contrastive.train_original`, followed by the five-seed analysis and the word-vector check. The appendix notebook was removed.
+- **Folded Noor's contrastive-encoder notebook into the main text** (Section 6): the original run is reproduced exactly by `contrastive.train_original`, followed by the five-seed analysis and the word-vector check. The original notebook is kept as `appendix/analysis_contrastive_encoder.ipynb`.
 - **Added the word map** (t-SNE of the graph embedding with named clusters and labelled example words) to Section 4.2.
 - **Merged Ark's `ark-knn` branch:** `neighbors.py`, its tests and `knn_analysis.ipynb`. Its analysis became §3.3 of the final notebook.
 - **New code:**
@@ -176,7 +176,8 @@ jupyter nbconvert --to notebook --execute --inplace final_analysis.ipynb
   - `src/pfspot/contrastive.py` and `scripts/run_contrastive.py` (encoder over seeds with a validation split);
   - the language-comparison additions in `src/pfspot/language.py` and `scripts/run_language.py`;
   - a merge script (`build_final_notebook.py`) that assembled the final notebook; it was removed once the merge was done, and the notebook itself is now the source.
-- **Moved the four supporting notebooks into `appendix/`** so that `final_analysis.ipynb` is the only notebook at the top level. Their outputs are unchanged (all re-verified from the new location).
+- **Moved the supporting notebooks into `appendix/`** so that `final_analysis.ipynb` is the only notebook at the top level. Their outputs are unchanged (all re-verified from the new location).
 - **Moved the remaining inline logic of the main notebook into modules:** `graph.fit_with_null`, `graph.cluster_words`, `graph.tsne_map`, `language.agreement_with_encoder`, `language.mantel_table`, `contrastive.nearest_words` and `viz.plot_validation_curves`, with tests (`tests/test_wrappers.py`). Every output of the main notebook is identical before and after.
 - **Added a "What changed since Milestone 2" section** at the top of the main notebook.
+- **Section 2.5 (feature descriptions vs correlations), added by the group:** its computation and figures were moved into `src/pfspot/feature_text.py` and `viz.plot_description_vs_correlation`, so the notebook cell only calls them; the descriptions and the text are unchanged.
 - **`.gitignore`** now keeps the cached results the final notebook needs.

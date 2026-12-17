@@ -446,3 +446,25 @@ def plot_validation_curves(hist: pd.DataFrame, path=None):
     ax.legend(fontsize=8, ncol=5, loc="upper right")
     _save(fig, path)
     return fig
+
+
+def plot_description_vs_correlation(pairs: pd.DataFrame, summary: pd.DataFrame, name: str, path=None):
+    """Section 2.5: cosine similarity of feature descriptions vs the features' correlation across albums.
+
+    Left panel signed Pearson r, right panel |r|; the Spearman rho and p of each panel in its corner.
+    """
+    d = pairs[pairs.descriptions == name]
+    s = summary[summary.descriptions == name].set_index("compared with")
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.8), sharex=True)
+    for ax, y, key, label, lim in [(axes[0], d.pearson_r, "signed r", "Pearson r (signed)", (-1, 1)),
+                                   (axes[1], d.pearson_r.abs(), "|r|", "|Pearson r| (strength only)", (0, 1))]:
+        if lim[0] < 0:
+            ax.axhline(0, color=MUTED, lw=1, ls="--", zorder=0)
+        ax.scatter(d.cosine, y, s=40, color=BLUE, edgecolor="white", lw=1.5)
+        ax.text(0.03, 0.95, f"Spearman ρ = {s.loc[key, 'spearman_rho']:.2f}\np = {s.loc[key, 'p']:.3f}",
+                transform=ax.transAxes, va="top")
+        ax.set(ylim=lim, xlabel="Cosine similarity of descriptions", ylabel=label)
+    fig.suptitle(f"LLM embedding similarity vs measured correlation ({name} descriptions)", fontweight="bold")
+    fig.tight_layout()
+    _save(fig, path)
+    return fig
